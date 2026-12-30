@@ -500,7 +500,7 @@ function blankDB() {
     },
     departments: [], titles: [], shifts: [], employees: [], punches: [], overrides: {},
     leaves: [], holidays: [], contracts: [], docs: [],
-    advances: [], adjusts: [], payrolls: []
+    advances: [], adjusts: [], payrolls: [], imports: [], codeMap: {}
   };
 }
 function load() {
@@ -510,8 +510,9 @@ function load() {
   try { db = Object.assign(blankDB(), JSON.parse(raw)); }
   catch (e) { db = blankDB(); }
   db.settings = Object.assign(blankDB().settings, db.settings || {});
-  ['departments', 'titles', 'shifts', 'employees', 'punches', 'leaves', 'holidays', 'contracts', 'docs', 'advances', 'adjusts', 'payrolls'].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
+  ['departments', 'titles', 'shifts', 'employees', 'punches', 'leaves', 'holidays', 'contracts', 'docs', 'advances', 'adjusts', 'payrolls', 'imports'].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
   if (!db.overrides || typeof db.overrides !== 'object') db.overrides = {};
+  if (!db.codeMap || typeof db.codeMap !== 'object') db.codeMap = {};
 }
 function save() {
   try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
@@ -820,6 +821,7 @@ function runPayroll(mk) {
 const VIEWS = [
   { id: 'home', label: 'الرئيسية', title: 'الرئيسية', sub: 'ملخص الشركة النهاردة', icon: '<path d="M3 11.5 12 3l9 8.5"/><path d="M5.5 10.5V21h13V10.5"/><path d="M9.5 21v-6h5v6"/>' },
   { id: 'clock', label: 'الحضور', title: 'الحضور والانصراف', sub: 'الموظف يختار اسمه ويبصم', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>' },
+  { id: 'import', label: 'استيراد البصمة', title: 'استيراد بصمة الماكينة', sub: 'ملف الماكينة ← تايم شيت', icon: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>' },
   { id: 'employees', label: 'الموظفين', title: 'الموظفين', sub: 'الأقسام والوظائف والمديرين', icon: '<path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/><path d="M17 4.3a3.4 3.4 0 0 1 0 6.4M22 20v-1.5a4 4 0 0 0-3-3.8"/>' },
   { id: 'org', label: 'الأقسام', title: 'الأقسام والوظائف', sub: 'هيكل الشركة', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/>' },
   { id: 'shifts', label: 'الورديات', title: 'الورديات', sub: 'مواعيد العمل ومين نازل النهاردة', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/>' },
@@ -1010,6 +1012,7 @@ function view_clock() {
     + '<div class="ch-badge">' + inNow + ' على الشغل</div></div>'
     + '<div class="ch-strip"><div>الوردية الحالية<b>' + esc(shiftOf(act[0]).name) + '</b></div><div>بداية<b>' + esc(shiftOf(act[0]).start) + '</b></div><div>نهاية<b>' + esc(shiftOf(act[0]).end) + '</b></div></div></div>'
     + '<div class="page-head"><div><h2 style="font-size:16px">اختار اسمك واضغط بصمة</h2><p>اضغط على اسمك، اكتب الرقم السري، وبعدها حضور أو انصراف.</p></div></div>'
+    + '<div class="row" style="margin-bottom:12px"><button class="btn" data-nav="import">' + svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 18) + ' استيراد بصمة الماكينة</button></div>'
     + (act.length ? '<div class="emp-grid">' + tiles + '</div>' : '<div class="card"><div class="empty">' + svg('<path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/>', 40) + '<div>ضيف الموظفين الأول</div><button class="btn btn-primary" style="margin-top:12px" data-nav="employees">الموظفين</button></div></div>');
 }
 
@@ -1678,6 +1681,505 @@ function docSave() {
   save(); closeModal(); route(); toast('تمت الإضافة');
 }
 
+/* ============================================================
+   استيراد بصمة ماكينة الحضور
+   ============================================================ */
+const IMP = { step: 'file', fileName: '', kind: '', rows: [], headerRow: -1, map: { code: -1, date: -1, time: -1, datetime: -1 }, punches: [], days: [], skipped: [], unmatched: [], dup: 0, error: '' };
+
+/* ---------- قراءة الملف ---------- */
+function decodeText(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch (e) {
+    try { return new TextDecoder('windows-1256').decode(buf); }
+    catch (e2) { return new TextDecoder('latin1').decode(buf); }
+  }
+}
+function splitLines(text) {
+  return text.replace(/\r\n?/g, '\n').split('\n').filter(l => l.trim() !== '');
+}
+function detectDelim(line) {
+  const cands = ['\t', ',', ';', '|'];
+  let best = ',', bestN = 0;
+  cands.forEach(d => { const n = line.split(d).length - 1; if (n > bestN) { bestN = n; best = d; } });
+  return bestN ? best : '\t';
+}
+function parseDelimited(text) {
+  const lines = splitLines(text);
+  const delim = detectDelim(lines[0] || '');
+  return lines.map(line => {
+    const out = []; let cur = ''; let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) {
+        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  });
+}
+function parseHtmlTable(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html');
+  const trs = Array.from(doc.querySelectorAll('tr'));
+  return trs.map(tr => Array.from(tr.querySelectorAll('th,td')).map(td => (td.textContent || '').trim()))
+    .filter(r => r.some(c => c !== ''));
+}
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= 0 && i > u8.length - 66000; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('ملف مضغوط مش مقروء');
+  const count = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
+  let p = cdOff; const files = {};
+  for (let k = 0; k < count; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + nlen));
+    const lnlen = dv.getUint16(lho + 26, true), lelen = dv.getUint16(lho + 28, true);
+    const start = lho + 30 + lnlen + lelen;
+    files[name] = { method, data: u8.subarray(start, start + csize) };
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+async function inflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function colIndex(ref) {
+  const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return 0;
+  let n = 0; for (const ch of m[1]) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+async function parseXlsx(buf) {
+  const files = await unzip(buf);
+  const get = async (name) => {
+    const f = files[name]; if (!f) return '';
+    const bytes = f.method === 8 ? await inflateRaw(f.data) : f.data;
+    return new TextDecoder('utf-8').decode(bytes);
+  };
+  const sheetName = Object.keys(files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  if (!sheetName) throw new Error('مفيش شيت في الملف');
+  const sharedXml = await get('xl/sharedStrings.xml');
+  let shared = [];
+  if (sharedXml) {
+    const doc = new DOMParser().parseFromString(sharedXml, 'application/xml');
+    shared = Array.from(doc.querySelectorAll('si')).map(si => Array.from(si.querySelectorAll('t')).map(t => t.textContent).join(''));
+  }
+  const sheetXml = await get(sheetName);
+  const doc = new DOMParser().parseFromString(sheetXml, 'application/xml');
+  const rows = [];
+  Array.from(doc.querySelectorAll('row')).forEach(r => {
+    const cells = [];
+    Array.from(r.querySelectorAll('c')).forEach(c => {
+      const idx = colIndex(c.getAttribute('r'));
+      const t = c.getAttribute('t');
+      let v = '';
+      if (t === 's') { const n = Number((c.querySelector('v') || {}).textContent); v = shared[n] || ''; }
+      else if (t === 'inlineStr') { v = Array.from(c.querySelectorAll('t')).map(x => x.textContent).join(''); }
+      else { const vv = c.querySelector('v'); v = vv ? vv.textContent : ''; }
+      cells[idx] = String(v == null ? '' : v).trim();
+    });
+    const arr = Array.from(cells, x => x == null ? '' : x);
+    if (arr.some(x => x !== '')) rows.push(arr);
+  });
+  return rows;
+}
+async function readImportFile(file) {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 8));
+  const isZip = head[0] === 0x50 && head[1] === 0x4b;
+  const isOle = head[0] === 0xd0 && head[1] === 0xcf && head[2] === 0x11 && head[3] === 0xe0;
+  if (isZip) return { kind: 'xlsx', rows: await parseXlsx(buf) };
+  if (isOle) throw new Error('الملف Excel قديم (xls). افتحه في Excel واحفظه CSV أو xlsx، أو صدّر من الماكينة نص.');
+  const text = decodeText(buf);
+  const trimmed = text.trim();
+  if (trimmed.startsWith('<') && /<table/i.test(text)) return { kind: 'html', rows: parseHtmlTable(text) };
+  if (/\.(csv|txt|dat|tsv|log)$/i.test(file.name) || trimmed.indexOf(',') > -1 || trimmed.indexOf('\t') > -1 || trimmed.indexOf(';') > -1) {
+    return { kind: 'text', rows: parseDelimited(text) };
+  }
+  return { kind: 'text', rows: splitLines(text).map(l => l.split(/\s+/)) };
+}
+
+/* ---------- تحويل التواريخ ---------- */
+function padNum(n) { return String(n).length < 2 ? '0' + n : String(n); }
+function fromExcelSerial(v) {
+  const n = Number(v);
+  if (!isFinite(n) || n < 20000 || n > 80000) return null;
+  const ms = Math.round((n - 25569) * 86400000);
+  const d = new Date(ms);
+  return { date: iso(d), time: pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) };
+}
+function parseDateTime(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  if (/^\d{4,5}(\.\d+)?$/.test(s)) { const x = fromExcelSerial(s); if (x) return x; }
+  if (/^\d{1,5}$/.test(s)) return null;
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) return { date: m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]), time: m[4] != null ? pad2(m[4]) + ':' + pad2(m[5]) : null };
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) {
+    let a = Number(m[1]), b = Number(m[2]);
+    let day = a, mon = b;
+    if (a <= 12 && b > 12) { mon = a; day = b; }
+    let y = Number(m[3]); if (y < 100) y += 2000;
+    return { date: y + '-' + pad2(mon) + '-' + pad2(day), time: m[4] != null ? pad2(m[4]) + ':' + pad2(m[5]) : null };
+  }
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) { const p = s.split(':'); return { date: null, time: pad2(p[0]) + ':' + pad2(p[1]) }; }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) return { date: iso(d), time: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) };
+  return null;
+}
+function parseTimeOnly(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) { const p = s.split(':'); return pad2(p[0]) + ':' + pad2(p[1]); }
+  if (/^\d{3,4}$/.test(s)) { const n = s.padStart(4, '0'); return n.slice(0, 2) + ':' + n.slice(2); }
+  if (/^0?\.\d+$/.test(s)) { const f = Number(s); const mins = Math.round(f * 1440); return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60); }
+  const p = parseDateTime(s);
+  return p && p.time ? p.time : null;
+}
+
+/* ---------- تخمين الأعمدة ---------- */
+function looksLikeCode(v) { const s = String(v || '').trim(); return s !== '' && (/^\d{1,10}$/.test(s) || /^[A-Za-z]{1,4}[-_]?\d{1,6}$/.test(s)); }
+function guessMapping(rows) {
+  const sample = rows.slice(0, 12);
+  let best = { score: -1, headerRow: -1, map: { code: -1, date: -1, time: -1, datetime: -1 } };
+  for (let h = -1; h < Math.min(3, rows.length); h++) {
+    const dataRows = rows.slice(h + 1, h + 9);
+    if (!dataRows.length) continue;
+    const width = Math.max.apply(null, dataRows.map(r => r.length));
+    const map = { code: -1, date: -1, time: -1, datetime: -1 };
+    for (let c = 0; c < width; c++) {
+      const vals = dataRows.map(r => r[c]).filter(v => v != null && v !== '');
+      if (!vals.length) continue;
+      const dt = vals.filter(v => { const p = parseDateTime(v); return p && p.date; }).length;
+      const tm = vals.filter(v => /^\d{1,2}:\d{2}/.test(String(v).trim()) || /^\d{3,4}$/.test(String(v).trim())).length;
+      const cd = vals.filter(looksLikeCode).length;
+      const combined = vals.filter(v => { const p = parseDateTime(v); return p && p.date && p.time; }).length;
+      if (combined >= vals.length * 0.6 && map.datetime < 0) map.datetime = c;
+      else if (dt >= vals.length * 0.6 && map.date < 0) map.date = c;
+      if (tm >= vals.length * 0.6 && map.time < 0) map.time = c;
+      if (cd >= vals.length * 0.6 && map.code < 0) map.code = c;
+    }
+    let score = 0;
+    if (map.code >= 0) score += 2;
+    if (map.datetime >= 0) score += 3; else if (map.date >= 0 && map.time >= 0) score += 3; else if (map.date >= 0) score += 1;
+    if (score > best.score) best = { score, headerRow: h, map };
+  }
+  return best;
+}
+
+/* ---------- بصمات ← أيام ---------- */
+function shiftForEmp(emp) { return shiftOf(emp); }
+function buildImportDays(punches) {
+  const groups = {};
+  punches.forEach(p => {
+    const key = p.empId + '|' + p.day;
+    (groups[key] = groups[key] || { empId: p.empId, day: p.day, times: [] }).times.push(p.ts);
+  });
+  const days = [], skipped = [];
+  Object.keys(groups).forEach(k => {
+    const g = groups[k], emp = empById(g.empId);
+    if (!emp) return;
+    const sh = shiftOf(emp);
+    const [, e0] = shiftBounds(sh);
+    g.times.sort((a, b) => a - b);
+    const dayStart = dayStartMs(g.day);
+    const inMs = g.times[0];
+    const outMs = g.times.length > 1 ? g.times[g.times.length - 1] : null;
+    const inMin = Math.round((inMs - dayStart) / 60000);
+    let outMin = outMs != null ? Math.round((outMs - dayStart) / 60000) : null;
+    if (outMin != null && outMin <= inMin) outMin += 1440;
+    const workedMin = outMin != null ? outMin - inMin : 0;
+    const lateMin = Math.max(0, inMin - (toMin(sh.start) + (sh.grace || 0)));
+    const otMin = outMin != null ? Math.max(0, outMin - e0) : 0;
+    const d = {
+      empId: g.empId, day: g.day, inMin, outMin, workedMin, lateMin, otMin,
+      count: g.times.length, times: g.times,
+      manual: !!db.overrides[g.empId + '|' + g.day]
+    };
+    if (d.manual) skipped.push(d); else days.push(d);
+  });
+  days.sort((a, b) => a.day.localeCompare(b.day) || (empById(a.empId).name || '').localeCompare(empById(b.empId).name || '', 'ar'));
+  skipped.sort((a, b) => a.day.localeCompare(b.day));
+  return { days, skipped };
+}
+
+/* ---------- شاشة الاستيراد ---------- */
+function impReset() {
+  IMP.step = 'file'; IMP.fileName = ''; IMP.kind = ''; IMP.rows = [];
+  IMP.headerRow = -1; IMP.map = { code: -1, date: -1, time: -1, datetime: -1 };
+  IMP.punches = []; IMP.days = []; IMP.skipped = []; IMP.unmatched = []; IMP.dup = 0; IMP.error = '';
+}
+function view_import() {
+  if (IMP.step === 'file') return impFileUI();
+  if (IMP.step === 'map') return impMapUI();
+  if (IMP.step === 'match') return impMatchUI();
+  if (IMP.step === 'preview') return impPreviewUI();
+  return impDoneUI();
+}
+function impFileUI() {
+  const last = (db.imports || []).slice().sort((a, b) => b.at - a.at).slice(0, 5);
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">استيراد بصمة الماكينة</h2><p>اختار الملف اللي طلع من ماكينة البصمة، والبرنامج يقرأه ويعرضلك قبل ما يحفظ أي حاجة.</p></div></div>'
+    + '<div class="card card-pad" style="text-align:center;padding:26px 18px">'
+    + '  <div class="avatar" style="width:56px;height:56px;margin:0 auto 12px;font-size:22px">' + svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 26) + '</div>'
+    + '  <div class="bold" style="font-size:16px;margin-bottom:4px">ملف الحضور من الماكينة</div>'
+    + '  <div class="small muted" style="margin-bottom:16px">CSV أو نص مفصول بتاب أو فاصلة، أو Excel (xlsx)، أو ملف الماكينة اللي كل سطر فيه بصمة.</div>'
+    + '  <button class="btn btn-primary" data-action="impChoose" style="min-height:52px">اختار الملف</button>'
+    + '  <input type="file" id="impFile" accept=".csv,.txt,.dat,.tsv,.log,.xls,.xlsx,.xml,.html,text/csv" hidden>'
+    + (IMP.error ? '<div class="demo-bar" style="margin-top:16px;background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)">' + esc(IMP.error) + '</div>' : '')
+    + '</div>'
+    + '<div class="card card-pad" style="margin-top:14px"><div class="section-title">إزاي بيشتغل</div>'
+    + '  <div class="small muted" style="line-height:1.9">1) بيقرأ الملف ويعرض أول صفوف زي ما هي.<br>2) بتأكد أو تغيّر عمود كود الموظف والتاريخ والوقت.<br>3) بيربط كود الماكينة باسم الموظف، ويفتكر الربط للمرة الجاية.<br>4) بتشوف الأيام بالساعات والتأخير والإضافي قبل الحفظ.<br>5) أي يوم عدّلته بإيدك مش بيتغيّر، ونفس الملف لو اترفع تاني مش بيتكرر.</div></div>'
+    + (last.length ? '<div class="card card-pad" style="margin-top:14px"><div class="section-title">آخر عمليات الاستيراد</div>'
+      + last.map(im => '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(im.fileName) + '</div>'
+        + '<div class="tiny muted">' + new Date(im.at).toLocaleString('ar-EG') + ' · ' + im.punches + ' بصمة · ' + im.days + ' يوم</div></div>'
+        + '<button class="btn btn-sm btn-danger" data-action="impUndo" data-id="' + im.id + '">تراجع</button></div>').join('')
+      + '</div>' : '');
+}
+function impMapUI() {
+  const rows = IMP.rows;
+  const width = Math.max.apply(null, rows.slice(0, 10).map(r => r.length));
+  const headerOpts = ['<option value="-1"' + (IMP.headerRow === -1 ? ' selected' : '') + '>مفيش عنوان (البيانات من أول سطر)</option>']
+    .concat(rows.slice(0, 3).map((r, i) => '<option value="' + i + '"' + (IMP.headerRow === i ? ' selected' : '') + '>السطر ' + (i + 1) + ': ' + esc(r.slice(0, 4).join(' | ').slice(0, 60)) + '</option>'))
+    .join('');
+  const colOpts = (sel) => {
+    let out = '<option value="-1"' + (sel === -1 ? ' selected' : '') + '>—</option>';
+    for (let c = 0; c < width; c++) {
+      const head = IMP.headerRow >= 0 && rows[IMP.headerRow] ? rows[IMP.headerRow][c] : '';
+      out += '<option value="' + c + '"' + (sel === c ? ' selected' : '') + '>عمود ' + (c + 1) + (head ? ': ' + esc(String(head).slice(0, 18)) : '') + '</option>';
+    }
+    return out;
+  };
+  const previewRows = rows.slice(0, 8).map(r => '<tr>' + Array.from({ length: width }, (_, c) => '<td class="small mono">' + esc(r[c] || '') + '</td>').join('') + '</tr>').join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + esc(IMP.fileName) + '</h2><p>قريت ' + rows.length + ' سطر · ' + width + ' عمود. ظبّط الأعمدة لو التخمين غلط.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impReset">ملف تاني</button></div></div>'
+    + '<div class="card card-pad" style="margin-bottom:14px">'
+    + '  <label class="field"><span>صف العنوان</span><select class="input" id="impHeader">' + headerOpts + '</select></label>'
+    + '  <div class="form-grid">'
+    + '    <label class="field"><span>كود الموظف</span><select class="input" id="impCode">' + colOpts(IMP.map.code) + '</select></label>'
+    + '    <label class="field"><span>عمود التاريخ والوقت مع بعض</span><select class="input" id="impDatetime">' + colOpts(IMP.map.datetime) + '</select></label>'
+    + '    <label class="field"><span>عمود التاريخ</span><select class="input" id="impDate">' + colOpts(IMP.map.date) + '</select></label>'
+    + '    <label class="field"><span>عمود الوقت</span><select class="input" id="impTime">' + colOpts(IMP.map.time) + '</select></label>'
+    + '  </div>'
+    + '  <div class="tiny muted">لو التاريخ والوقت في عمود واحد اختار «عمود التاريخ والوقت» وسيب التاريخ والوقت على «—».</div>'
+    + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">أول الصفوف زي ما اتقرت</div></div>'
+    + '<div class="scroll-x"><table class="tbl" style="min-width:' + (width * 90) + 'px"><tbody>' + previewRows + '</tbody></table></div></div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impToMatch">كمّل لربط الموظفين</button>'
+    + '<button class="btn" data-action="impReset">إلغاء</button></div>';
+}
+function impReadMapping() {
+  IMP.headerRow = Number($('#impHeader').value);
+  IMP.map = {
+    code: Number($('#impCode').value),
+    datetime: Number($('#impDatetime').value),
+    date: Number($('#impDate').value),
+    time: Number($('#impTime').value)
+  };
+}
+function impBuildPunches() {
+  const rows = IMP.rows;
+  const start = IMP.headerRow + 1;
+  const punches = []; const codes = {}; let bad = 0;
+  for (let i = start; i < rows.length; i++) {
+    const r = rows[i]; if (!r) continue;
+    const code = String(r[IMP.map.code] == null ? '' : r[IMP.map.code]).trim();
+    if (!code) continue;
+    let date = null, time = null;
+    if (IMP.map.datetime >= 0) { const p = parseDateTime(r[IMP.map.datetime]); if (p) { date = p.date; time = p.time; } }
+    else {
+      if (IMP.map.date >= 0) { const p = parseDateTime(r[IMP.map.date]); if (p) { date = p.date; time = p.time; } }
+      if (IMP.map.time >= 0) { const t = parseTimeOnly(r[IMP.map.time]); if (t) time = t; }
+    }
+    if (!date || !time) { bad++; continue; }
+    const ts = parseISO(date).getTime() + toMin(time) * 60000;
+    punches.push({ code, date, time, ts });
+    codes[code] = (codes[code] || 0) + 1;
+  }
+  IMP.punches = punches;
+  IMP.badRows = bad;
+  IMP.codes = codes;
+}
+function impMatchUI() {
+  const codes = Object.keys(IMP.codes || {});
+  const saved = db.codeMap || {};
+  const opts = db.employees.map(e => '<option value="' + e.id + '">' + esc(e.name) + (e.code ? ' (' + esc(e.code) + ')' : '') + '</option>').join('');
+  const rows = codes.map(code => {
+    let guess = saved[code] || '';
+    if (!guess) { const e = db.employees.find(x => String(x.code || '') === String(code)); if (e) guess = e.id; }
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="bold small mono">' + esc(code) + '</div>'
+      + '<div class="tiny muted">' + IMP.codes[code] + ' بصمة' + (guess ? '' : ' · مش متطابق') + '</div></div>'
+      + '<select class="input input-sm" style="max-width:210px" data-match="' + esc(code) + '"><option value="">— اختار موظف —</option>'
+      + db.employees.map(e => '<option value="' + e.id + '"' + (guess === e.id ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('') + '</select></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">ربط أكواد الماكينة بالموظفين</h2><p>' + codes.length + ' كود في الملف · ' + IMP.punches.length + ' بصمة صالحة' + (IMP.badRows ? ' · ' + IMP.badRows + ' سطر مش مفهوم' : '') + '. الربط بيتحفظ للمرة الجاية.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impBackMap">رجوع للأعمدة</button></div></div>'
+    + '<div class="card card-pad">' + (rows || '<div class="empty">مفيش أكواد في الملف</div>') + '</div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impToPreview">اعرض الأيام قبل الحفظ</button></div>';
+}
+function impPreviewUI() {
+  const days = IMP.days || [], skipped = IMP.skipped || [];
+  const rows = days.map(d => {
+    const e = empById(d.empId);
+    return '<tr><td class="small bold">' + esc(e ? e.name : '—') + '</td><td class="small mono">' + DAYS_SHORT[parseISO(d.day).getDay()] + ' ' + Number(d.day.slice(-2)) + '/' + Number(d.day.slice(5, 7)) + '</td>'
+      + '<td class="small mono">' + hm(d.inMin) + '</td><td class="small mono">' + (d.outMin != null ? outLabel(d.outMin) : '—') + '</td>'
+      + '<td class="num small">' + (d.workedMin ? fmtDur(d.workedMin) : '—') + '</td>'
+      + '<td class="num small" style="color:var(--warn)">' + (d.lateMin || '—') + '</td>'
+      + '<td class="num small" style="color:var(--accent-text)">' + (d.otMin || '—') + '</td>'
+      + '<td class="num small">' + d.count + '</td></tr>';
+  }).join('');
+  const unmatched = (IMP.unmatched || []);
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">مراجعة قبل الحفظ</h2><p>' + days.length + ' يوم هيتكتب · ' + skipped.length + ' يوم معدّل يدوي مش هيتغيّر · ' + IMP.dup + ' بصمة مكررة هتتخطى.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impBackMatch">رجوع للربط</button></div></div>'
+    + (unmatched.length ? '<div class="demo-bar" style="background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn-ink)">' + svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', 16)
+      + ' أكواد مش مربوطة بموظف ومش هتتستورد: ' + unmatched.map(c => esc(c)).join(' · ') + '</div>' : '')
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '<div class="kpi accent"><div class="k-label">أيام هتتكتب</div><div class="k-value">' + days.length + '</div><div class="k-note">' + days.reduce((s, d) => s + d.count, 0) + ' بصمة</div></div>'
+    + '<div class="kpi"><div class="k-label">ساعات العمل</div><div class="k-value">' + num(days.reduce((s, d) => s + d.workedMin, 0) / 60, 1) + '</div><div class="k-note">إجمالي الساعات</div></div>'
+    + '<div class="kpi"><div class="k-label">تأخير</div><div class="k-value">' + days.reduce((s, d) => s + d.lateMin, 0) + '</div><div class="k-note">دقيقة</div></div>'
+    + '<div class="kpi"><div class="k-label">إضافي</div><div class="k-value">' + num(days.reduce((s, d) => s + d.otMin, 0) / 60, 1) + '</div><div class="k-note">ساعة</div></div>'
+    + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">الأيام</div></div>'
+    + '<div class="scroll-x"><table class="tbl" style="min-width:520px"><thead><tr><th>الموظف</th><th>اليوم</th><th>حضور</th><th>انصراف</th><th>ساعات</th><th>تأخير</th><th>إضافي</th><th>بصمات</th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="8"><div class="empty">مفيش أيام مفهومة</div></td></tr>') + '</tbody></table></div></div>'
+    + (skipped.length ? '<div class="card card-pad" style="margin-top:14px"><div class="section-title">أيام مش هتتغيّر (معدّلة بإيدك)</div>'
+      + skipped.slice(0, 10).map(d => { const e = empById(d.empId); return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line-2)"><div class="small">' + esc(e ? e.name : '—') + ' · ' + d.day + '</div><span class="badge badge-warn">اتخطى</span></div>'; }).join('') + '</div>' : '')
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impSave">احفظ الحضور</button>'
+    + '<button class="btn" data-action="impReset">إلغاء</button></div>';
+}
+function impDoneUI() {
+  const im = IMP.lastResult;
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">تم الاستيراد</h2><p>الحضور اتكتب في التايم شيت. تقدر ترجع لأي يوم وتعدله بإيدك.</p></div></div>'
+    + (im ? '<div class="kpi-grid" style="margin-bottom:14px">'
+      + '<div class="kpi accent"><div class="k-label">أيام مكتوبة</div><div class="k-value">' + im.days + '</div><div class="k-note">من ' + im.punches + ' بصمة</div></div>'
+      + '<div class="kpi"><div class="k-label">أيام اتخطت</div><div class="k-value">' + im.skipped + '</div><div class="k-note">معدّلة يدوي</div></div>'
+      + '<div class="kpi"><div class="k-label">بصمات مكررة</div><div class="k-value">' + im.dup + '</div><div class="k-note">اتخطت</div></div>'
+      + '</div>' : '')
+    + '<div class="row"><button class="btn btn-primary" data-action="impNew">استيراد ملف تاني</button>'
+    + '<button class="btn" data-action="impGoTimesheet">التايم شيت</button></div>';
+}
+
+/* ---------- خطوات الاستيراد ---------- */
+async function impAfterFile(file) {
+  IMP.error = '';
+  try {
+    const res = await readImportFile(file);
+    IMP.fileName = file.name;
+    IMP.kind = res.kind;
+    IMP.rows = res.rows;
+    if (!res.rows.length) { IMP.error = 'الملف فاضي أو مش مفهوم'; IMP.step = 'file'; route(); return; }
+    const g = guessMapping(res.rows);
+    IMP.headerRow = g.headerRow;
+    IMP.map = g.map;
+    IMP.step = 'map';
+  } catch (e) {
+    IMP.error = e.message || 'مش قادر أقرا الملف';
+    IMP.step = 'file';
+  }
+  route();
+}
+function impToMatch() {
+  impReadMapping();
+  if (IMP.map.code < 0) { toast('اختار عمود كود الموظف', true); return; }
+  if (IMP.map.datetime < 0 && IMP.map.date < 0) { toast('اختار عمود التاريخ أو التاريخ والوقت', true); return; }
+  if (IMP.map.datetime < 0 && IMP.map.time < 0) { toast('اختار عمود الوقت', true); return; }
+  impBuildPunches();
+  if (!IMP.punches.length) { toast('مفيش بصمات مفهومة بالأعمدة دي', true); return; }
+  IMP.step = 'match';
+  route();
+}
+function impApplyMatching() {
+  const selects = $$('[data-match]');
+  const map = {}; const unmatched = [];
+  selects.forEach(sel => {
+    const code = sel.dataset.match;
+    if (sel.value) map[code] = sel.value; else unmatched.push(code);
+  });
+  db.codeMap = db.codeMap || {};
+  Object.keys(map).forEach(code => { db.codeMap[code] = map[code]; });
+  IMP.unmatched = unmatched;
+  IMP.punches = IMP.punches.filter(p => map[p.code]).map(p => {
+    const empId = map[p.code];
+    const emp = empById(empId);
+    return { empId, code: p.code, date: p.date, time: p.time, ts: p.ts, day: importBusinessDay(emp, p.date, p.time) };
+  });
+  // مكرر: نفس الموظف ونفس الدقيقة موجودة قبل كده
+  const seen = {};
+  (db.punches || []).forEach(p => { seen[p.empId + '|' + Math.round(p.ts / 60000)] = 1; });
+  let dup = 0;
+  IMP.punches = IMP.punches.filter(p => {
+    const k = p.empId + '|' + Math.round(p.ts / 60000);
+    if (seen[k]) { dup++; return false; }
+    seen[k] = 1; return true;
+  });
+  IMP.dup = dup;
+  const built = buildImportDays(IMP.punches);
+  IMP.days = built.days; IMP.skipped = built.skipped;
+  IMP.step = 'preview';
+  route();
+}
+function importBusinessDay(emp, date, time) {
+  const sh = shiftOf(emp);
+  const [, e0] = shiftBounds(sh);
+  const t = toMin(time);
+  if (e0 > 1440 && t < (e0 - 1440) + 120) return addDays(date, -1);
+  return date;
+}
+function impSave() {
+  const days = IMP.days || [];
+  if (!days.length) { toast('مفيش أيام للحفظ', true); return; }
+  const importId = uid('imp');
+  const manualDays = {};
+  (IMP.skipped || []).forEach(d => { manualDays[d.empId + '|' + d.day] = 1; });
+  const byDay = {};
+  IMP.punches.forEach(p => { (byDay[p.empId + '|' + p.day] = byDay[p.empId + '|' + p.day] || []).push(p); });
+  let written = 0;
+  Object.keys(byDay).forEach(k => {
+    if (manualDays[k]) return;
+    byDay[k].forEach(p => {
+      db.punches.push({ id: uid('p'), empId: p.empId, type: 'in', ts: p.ts, day: p.day, source: 'import', importId });
+      written++;
+    });
+  });
+  const rec = {
+    id: importId, fileName: IMP.fileName, at: Date.now(),
+    punches: written, days: days.length, skipped: (IMP.skipped || []).length, dup: IMP.dup || 0,
+    rows: IMP.rows.length, kind: IMP.kind
+  };
+  db.imports = db.imports || [];
+  db.imports.push(rec);
+  save();
+  IMP.lastResult = rec;
+  IMP.step = 'done';
+  toast('تم استيراد ' + days.length + ' يوم');
+  route();
+}
+function impUndo(id) {
+  const rec = (db.imports || []).find(x => x.id === id);
+  if (!rec) return;
+  confirmBox('تراجع عن الاستيراد', 'هتتشال ' + rec.punches + ' بصمة اتستوردت من «' + rec.fileName + '». الأيام اللي عدّلتها بإيدك مش هتتأثر.', 'تراجع', () => {
+    db.punches = db.punches.filter(p => p.importId !== id);
+    db.imports = db.imports.filter(x => x.id !== id);
+    save(); closeModal(); route(); toast('تم التراجع');
+  });
+}
+
 /* ---------- المرتبات ---------- */
 let payMonth = monthKey(todayISO());
 function view_payroll() {
@@ -1877,6 +2379,16 @@ function toCSV(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n
 /* ---------- أفعال ---------- */
 const ACTIONS = {
   moreSheet,
+  impChoose() { const f = $('#impFile'); if (f) f.click(); },
+  impReset() { impReset(); route(); },
+  impToMatch() { impToMatch(); },
+  impBackMap() { IMP.step = 'map'; route(); },
+  impToPreview() { impApplyMatching(); },
+  impBackMatch() { IMP.step = 'match'; route(); },
+  impSave() { impSave(); },
+  impUndo(id) { impUndo(id); },
+  impNew() { impReset(); route(); },
+  impGoTimesheet() { if (IMP.days && IMP.days.length) tsState.empId = IMP.days[0].empId; go('timesheet'); },
   confirmYes() { const fn = window.__confirmFn; window.__confirmFn = null; closeModal(); if (fn) fn(); },
   punchOpen(id) { punchOpen(id); },
   padKey(k) { padKey(k); },
@@ -2039,6 +2551,13 @@ document.addEventListener('input', ev => {
       const inp = $('#empSearch');
       if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
     }, 300);
+  }
+});
+document.addEventListener('change', ev => {
+  if (ev.target && ev.target.id === 'impFile') {
+    const f = ev.target.files[0];
+    if (f) impAfterFile(f);
+    ev.target.value = '';
   }
 });
 $('#filePick').addEventListener('change', ev => {
