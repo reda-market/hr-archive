@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الموارد البشرية - حضور ورواتب</title>
+<meta name="theme-color" content="#0d7a63">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --accent:#0d7a63;
+  --accent-dark:#0a5f4d;
+  --accent-text:#0a6b57;
+  --accent-soft:#e6f2ef;
+  --accent-line:#c6e2da;
+  --accent-line-strong:#a9d5ca;
+  --accent-ink:#ffffff;
+  --accent-ink-soft:rgba(255,255,255,.82);
+  --accent-ink-veil:rgba(255,255,255,.20);
+  --ring:rgba(13,122,99,.14);
+  --ring-strong:rgba(13,122,99,.30);
+  --bg:#f4f6f4;
+  --card:#ffffff;
+  --surface-2:#f8faf8;
+  --surface-3:#f2f5f3;
+  --hover:#f2f5f3;
+  --line:#e2e6e1;
+  --line-2:#eef1ee;
+  --line-strong:#cfd6cf;
+  --text:#1b2320;
+  --text-2:#2c3733;
+  --text-3:#44504a;
+  --muted:#6d7873;
+  --muted-2:#8b948e;
+  --muted-faint:#a9b1ab;
+  --chip-bg:#f1f4f2;
+  --chip-ink:#4b5751;
+  --badge-bg:#eef1ef;
+  --danger:#b23a30;
+  --danger-ink:#ffffff;
+  --danger-soft:#fbecea;
+  --danger-line:#e3b9b4;
+  --warn:#9a6100;
+  --warn-ink:#7a4d00;
+  --warn-soft:#fdf3e0;
+  --warn-line:#f0d9ab;
+  --warn-bar:#d79a2b;
+  --info:#2f4a8a;
+  --info-soft:#eef2fb;
+  --toast-bg:#16302a;
+  --toast-ink:#ffffff;
+  --overlay:rgba(17,32,27,.42);
+  --overlay-strong:rgba(17,32,27,.45);
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,40,34,.05),0 6px 18px rgba(20,40,34,.05);
+  --shadow-card:0 4px 14px rgba(13,122,99,.10);
+  --shadow-modal:0 24px 60px rgba(10,30,25,.28);
+  --shadow-sheet:0 -10px 40px rgba(10,30,25,.28);
+  --shadow-toast:0 8px 24px rgba(0,0,0,.20);
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#0f1513;
+  --card:#161d1a;
+  --surface-2:#1a221f;
+  --surface-3:#1e2724;
+  --hover:#1e2724;
+  --line:#28332d;
+  --line-2:#222c27;
+  --line-strong:#3b4841;
+  --text:#e9efeb;
+  --text-2:#dbe3de;
+  --text-3:#c2ccc6;
+  --muted:#9daba3;
+  --muted-2:#8a978f;
+  --muted-faint:#74817a;
+  --chip-bg:#232d29;
+  --chip-ink:#c6d2cb;
+  --badge-bg:#232d29;
+  --danger:#ff9a8c;
+  --danger-ink:#2b100c;
+  --danger-soft:#3a201c;
+  --danger-line:#5e3029;
+  --warn:#f2b75e;
+  --warn-ink:#f7cd8a;
+  --warn-soft:#33290f;
+  --warn-line:#5a4718;
+  --info:#a8bcf0;
+  --info-soft:#1d2437;
+  --accent-soft:#12332b;
+  --accent-line:#1d4a3f;
+  --accent-line-strong:#266354;
+  --toast-bg:#24302b;
+  --toast-ink:#eef4f0;
+  --overlay:rgba(0,0,0,.62);
+  --overlay-strong:rgba(0,0,0,.66);
+  --shadow:0 1px 2px rgba(0,0,0,.40),0 6px 18px rgba(0,0,0,.32);
+  --shadow-card:0 4px 14px rgba(0,0,0,.35);
+  --shadow-modal:0 24px 60px rgba(0,0,0,.60);
+  --shadow-sheet:0 -10px 40px rgba(0,0,0,.60);
+}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:0}
+table{border-collapse:collapse;width:100%}
+a{color:var(--accent-text)}
+
+/* ---------- shell ---------- */
+.app{display:flex;min-height:100vh;align-items:stretch}
+.sidebar{
+  width:246px;flex:0 0 246px;background:var(--card);border-inline-start:1px solid var(--line);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;
+}
+.brand{padding:20px 18px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}
+.brand-mark{width:40px;height:40px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+.brand-txt{min-width:0}
+.brand-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;color:var(--muted)}
+.nav{padding:12px 10px;display:flex;flex-direction:column;gap:3px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;
+  color:var(--text-3);font-weight:600;font-size:14.5px;border:0;background:none;text-align:right;width:100%;
+  min-height:46px;
+}
+.nav-item svg{flex:0 0 20px;opacity:.75}
+.nav-item:hover{background:var(--hover)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent-text)}
+.nav-item.active svg{opacity:1}
+.nav-item .nav-badge{margin-inline-start:auto;background:var(--danger-soft);color:var(--danger);font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;min-width:20px;text-align:center}
+.side-foot{margin-top:auto;padding:14px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:14px 26px;background:var(--card);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+}
+.topbar h1{font-size:19px}
+.topbar .sub{font-size:12.5px;color:var(--muted);font-weight:500}
+.topbar .spacer{flex:1}
+.clock{font-size:13px;color:var(--muted);text-align:left;white-space:nowrap}
+.content{padding:22px 26px 60px;max-width:1500px;width:100%}
+
+/* ---------- primitives ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:18px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row-between{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.bold{font-weight:700}
+.mono{font-variant-numeric:tabular-nums}
+.section-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.page-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--card);font-weight:600;font-size:14.5px;color:var(--text-2);transition:background .12s,border-color .12s;
+}
+.btn:hover{background:var(--surface-3)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-danger{background:var(--card);border-color:var(--danger-line);color:var(--danger)}
+.btn-danger:hover{background:var(--danger-soft)}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--accent-text)}
+.btn-ghost:hover{background:var(--accent-soft)}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:9px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.icon-btn{width:36px;height:36px;min-height:36px;padding:0;border-radius:9px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--text-3)}
+.icon-btn:hover{background:var(--surface-3);color:var(--accent-text)}
+
+label.field{display:block;margin-bottom:12px}
+label.field>span{display:block;font-size:12.5px;font-weight:600;color:var(--text-3);margin-bottom:5px}
+.input,select.input,textarea.input{
+  width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);
+  outline:none;transition:border-color .12s,box-shadow .12s;
+}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+textarea.input{min-height:76px;resize:vertical}
+.input-sm{min-height:36px;padding:6px 9px;border-radius:8px;font-size:13.5px}
+.search{position:relative;flex:1;min-width:180px}
+.search .input{padding-inline-start:38px}
+.search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted-2)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--badge-bg);color:var(--chip-ink);white-space:nowrap}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-danger{background:var(--danger-soft);color:var(--danger)}
+.badge-ok{background:var(--accent-soft);color:var(--accent-text)}
+.badge-info{background:var(--info-soft);color:var(--info)}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto}
+.tab{border:0;background:none;padding:11px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;min-height:44px}
+.tab.active{color:var(--accent-text);border-bottom-color:var(--accent)}
+
+table.tbl{font-size:14px}
+table.tbl th{
+  text-align:right;font-size:12px;font-weight:700;color:var(--muted);
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-2);
+}
+table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tbody tr:hover{background:var(--surface-2)}
+table.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tfoot td{background:var(--surface-2);font-weight:800;border-top:1px solid var(--line)}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty svg{opacity:.35;margin-bottom:8px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.kpi .k-label{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi .k-value{font-size:22px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.kpi .k-note{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.kpi.accent .k-label,.kpi.accent .k-note{color:var(--accent-ink-soft)}
+.kpi.accent .k-value{color:#fff}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:560px;min-width:0;max-height:92vh;overflow:auto;box-shadow:var(--shadow-modal)}
+.modal.wide{max-width:820px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.modal-head h3{font-size:16.5px}
+.modal-body{padding:18px 20px}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-start;position:sticky;bottom:0;background:var(--card)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+
+/* ---------- toast ---------- */
+.toast-wrap{position:fixed;top:74px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:300;align-items:center;pointer-events:none}
+.toast{background:var(--toast-bg);color:var(--toast-ink);padding:11px 16px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-toast);animation:tin .18s ease-out}
+.toast.err{background:var(--danger);color:var(--danger-ink)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- clock screen ---------- */
+.demo-bar{
+  display:flex;align-items:center;gap:10px;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn-ink);
+  padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:600;margin-bottom:14px;
+}
+.demo-bar .db-act{white-space:nowrap;flex:0 0 auto;margin-inline-start:auto;border:1px solid var(--warn-line);background:var(--card);color:var(--warn-ink);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700}
+.clock-hero{background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow-card);margin-bottom:14px}
+.clock-hero .ch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.clock-hero .ch-time{font-size:34px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock-hero .ch-date{font-size:13px;color:var(--accent-ink-soft);margin-top:2px}
+.clock-hero .ch-badge{background:var(--accent-ink-veil);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.clock-hero .ch-strip{display:flex;gap:18px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);font-size:12.5px;color:var(--accent-ink-soft);flex-wrap:wrap}
+.clock-hero .ch-strip b{display:block;color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.emp-tile{
+  text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+  display:flex;flex-direction:column;gap:6px;transition:border-color .12s,box-shadow .12s;
+}
+.emp-tile:hover{border-color:var(--accent);box-shadow:var(--shadow-card)}
+.emp-tile:active{transform:translateY(1px)}
+.et-top{display:flex;align-items:center;gap:9px}
+.avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.avatar.on{background:var(--accent);color:#fff}
+.et-name{font-weight:700;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-job{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-state{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.et-state.in{color:var(--accent-text)}
+.et-state.out{color:var(--muted)}
+.et-times{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* keypad */
+.pad-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+.pad-who{display:flex;align-items:center;gap:11px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:11px 13px}
+.pad-who .nm{font-weight:800;font-size:14.5px;color:var(--accent-text)}
+.pad-dots{display:flex;gap:9px;justify-content:center;padding:4px 0 2px;direction:ltr}
+.pad-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--accent-line-strong);background:transparent}
+.pad-dot.f{background:var(--accent);border-color:var(--accent)}
+.pad-dot.err{background:var(--danger);border-color:var(--danger)}
+.pad-err{color:var(--danger);font-size:12.5px;font-weight:800;text-align:center;min-height:18px}
+.pad-hint{font-size:12px;color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;padding:7px 10px;text-align:center;font-weight:700}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shk .34s ease-in-out}
+.pad-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad-key{min-height:52px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.pin-note{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pad-key:active{background:var(--accent-soft)}
+.pad-key.wide{grid-column:span 1;font-size:15px}
+.pad-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad-acts .btn{min-height:56px;font-size:16px;font-weight:800}
+
+/* ---------- timesheet ---------- */
+.ts-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.month-nav{display:flex;align-items:center;gap:8px}
+.month-nav .m-label{font-weight:800;font-size:15px;min-width:120px;text-align:center}
+.day-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line-2)}
+.day-row:last-child{border-bottom:0}
+.day-row .d-date{font-weight:700;font-size:13px;min-width:74px}
+.day-row .d-times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;flex:1}
+.day-row .d-hours{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:56px;text-align:left}
+.day-row.off{background:var(--surface-2)}
+.day-row.absent{background:var(--danger-soft)}
+.day-row.holiday{background:var(--info-soft)}
+.person-pick{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
+.pick-chip{border:1px solid var(--line-strong);background:var(--card);border-radius:20px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;min-height:38px}
+.pick-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- payslip ---------- */
+.payslip{background:#fff;color:#000;padding:16px;border-radius:10px;max-width:420px;margin:0 auto;border:1px solid #d8ddd9}
+.ps-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #000;padding-bottom:9px;margin-bottom:10px}
+.ps-shop{font-size:16px;font-weight:800}
+.ps-sub{font-size:11.5px;color:#444}
+.ps-title{font-size:12px;font-weight:800;border:1px solid #000;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.ps-who{font-size:12.5px;line-height:1.9;margin-bottom:9px}
+.ps-who b{font-weight:800}
+.ps table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ps th,.ps td{border:1px solid #c9cfcb;padding:6px 8px;text-align:right}
+.ps th{background:#f1f4f2;font-size:11.5px}
+.ps .num{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ps-net{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #000;margin-top:9px;padding-top:7px;font-size:15px;font-weight:800}
+.ps-note{font-size:10.5px;color:#666;margin-top:7px;line-height:1.6}
+.ps-sign{display:flex;justify-content:space-between;margin-top:16px;font-size:11px;color:#333}
+
+/* ---------- phone layout ---------- */
+.mnav{display:none}
+.only-phone{display:none}
+@media (max-width:900px){
+  .sidebar{display:none!important}
+  .app{flex-direction:column}
+  .topbar{position:sticky;padding:10px 14px;gap:10px}
+  .topbar h1{font-size:17px}
+  .topbar .sub{display:none}
+  .clock{display:none}
+  .content{padding:10px 12px calc(84px + env(safe-area-inset-bottom));max-width:100%}
+  .mnav{
+    display:flex;justify-content:center;
+    position:fixed;bottom:0;left:0;right:0;z-index:80;
+    background:var(--card);border-top:1px solid var(--line);
+    padding:5px 3px calc(5px + env(safe-area-inset-bottom));
+    box-shadow:0 -2px 14px rgba(20,40,34,.07);
+  }
+  .mnav .mnav-item{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:48px;flex:1 1 0;max-width:124px;min-width:0;padding:3px 1px;border:0;background:none;border-radius:10px;
+    font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+  }
+  .mnav .mnav-item svg{width:19px;height:19px;flex:0 0 19px;opacity:.8}
+  .mnav .mnav-item.active{background:var(--accent-soft);color:var(--accent-text)}
+  .mnav .mnav-item.active svg{opacity:1}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 13px}
+  .kpi .k-value{font-size:19px}
+  .emp-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .emp-tile{padding:10px 11px;min-height:96px}
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .scroll-x>.tbl{min-width:520px}
+  .only-wide{display:none!important}
+  .only-phone{display:block}
+  .overlay{padding:0;align-items:stretch}
+  .modal{max-width:none;width:100%;height:100%;max-height:100%;border-radius:0}
+  .modal-head{padding:12px 16px}
+  .modal-body{padding:14px 16px}
+  .modal-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+  .modal-foot .btn{flex:1 1 auto}
+  .btn-sm{min-height:40px}
+  .icon-btn{width:44px;height:44px;min-height:44px}
+  .page-head{flex-direction:column;align-items:stretch;gap:10px}
+  .page-head>.row{justify-content:flex-start}
+  .page-head .btn{flex:1 1 40%}
+  .clock-hero .ch-time{font-size:30px}
+  .pad-keys{gap:7px}
+  .pad-key{min-height:56px;font-size:22px}
+}
+@media (max-width:420px){
+  .emp-grid{grid-template-columns:1fr 1fr}
+  .et-name{font-size:12.5px}
+}
+@media print{
+  body{background:#fff}
+  .no-print,.sidebar,.topbar,.mnav,.toast-wrap,.demo-bar,.modal-head,.modal-foot,.overlay{display:none!important}
+  .app{display:block}
+  .content{padding:0;max-width:none}
+  .modal{position:static;max-width:none;height:auto;box-shadow:none;border:0}
+  .overlay{position:static;display:block!important;background:none;padding:0}
+  .overlay:not(.open){display:none!important}
+  .payslip{border:0;padding:0;max-width:none}
+  @page{size:A5;margin:8mm}
+}
+</style>
+</head>
+<body>
+<div class="toast-wrap" id="toasts"></div>
+<div class="app">
+  <aside class="sidebar no-print">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.2"/><path d="M17 11l2 2 4-4"/></svg>
+      </div>
+      <div class="brand-txt">
+        <div class="brand-name" id="brandName">الموارد البشرية</div>
+        <div class="brand-sub">حضور ومرتبات</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div id="sideFoot">كل البيانات محفوظة على الجهاز</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar no-print">
+      <div>
+        <h1 id="pageTitle">الرئيسية</h1>
+        <div class="sub" id="pageSub"></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="clock" id="topClock"></div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<nav class="mnav no-print" id="mnav"></nav>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">—</h3>
+      <button class="icon-btn" data-close="1" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<input type="file" id="filePick" accept=".json,application/json" hidden>
+<script>
+/* ============================================================
+   الموارد البشرية — شركة: حضور، إجازات، عقود، ومرتبات
+   ملف واحد، يشتغل من غير إنترنت، البيانات على الجهاز
+   ============================================================ */
+'use strict';
+const DB_KEY = 'hr_company_v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const pad2 = n => String(n).padStart(2, '0');
+const uid = p => (p || 'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n, d) => (isFinite(n) ? Number(n) : 0).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+const money = n => num(Math.round((Number(n) || 0) * 100) / 100, 2);
+
+/* ---------- تواريخ ---------- */
+const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const DAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const DAYS_SHORT = ['حد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+function iso(d) { const x = new Date(d); return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate()); }
+function todayISO() { return iso(new Date()); }
+function parseISO(s) { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); }
+function monthKey(s) { return String(s || todayISO()).slice(0, 7); }
+function monthLabel(mk) { const [y, m] = mk.split('-').map(Number); return MONTHS_AR[m - 1] + ' ' + y; }
+function daysInMonth(mk) { const [y, m] = mk.split('-').map(Number); return new Date(y, m, 0).getDate(); }
+function monthDays(mk) { const n = daysInMonth(mk); return Array.from({ length: n }, (_, i) => mk + '-' + pad2(i + 1)); }
+function shiftMonth(mk, delta) {
+  let [y, m] = mk.split('-').map(Number); m += delta;
+  while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; }
+  return y + '-' + pad2(m);
+}
+function hm(min) { min = Math.round(min); return pad2(Math.floor(min / 60) % 24) + ':' + pad2(((min % 60) + 60) % 60); }
+function outLabel(min) { if (min == null) return '—'; return hm(min % 1440) + (min >= 1440 ? ' +1' : ''); }
+function toMin(hhmm) { const [h, m] = String(hhmm || '0:0').split(':').map(Number); return (h || 0) * 60 + (m || 0); }
+function fmtDur(min) { min = Math.max(0, Math.round(min)); return Math.floor(min / 60) + ':' + pad2(min % 60); }
+function fmtDurAr(min) { min = Math.max(0, Math.round(min)); const h = Math.floor(min / 60), m = min % 60; return h ? (h + ' س ' + (m ? m + ' د' : '')) : (m + ' د'); }
+function nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function dateAr(s) { const d = parseISO(s); return DAYS_AR[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_AR[d.getMonth()]; }
+function tsToDate(ts) { return iso(new Date(ts)); }
+function tsHM(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function daysBetween(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+function eachDay(from, to) { const out = []; let d = from; let guard = 0; while (d <= to && guard++ < 400) { out.push(d); d = addDays(d, 1); } return out; }
+
+/* ---------- التخزين ---------- */
+let db = null;
+let STORAGE_OK = true;
+function blankDB() {
+  return {
+    v: 2,
+    settings: {
+      companyName: '', currency: 'ج.م', overtimeRate: 1.5, deductLate: true,
+      absenceDivisor: 30, dayHours: 8, defaultStart: '09:00', defaultEnd: '17:00',
+      workDays: [6, 0, 1, 2, 3, 4], annualDays: 21, sickDays: 14,
+      contractWarnDays: 60, docWarnDays: 30, demo: false, createdAt: Date.now()
+    },
+    departments: [], titles: [], shifts: [], employees: [], punches: [], overrides: {},
+    leaves: [], holidays: [], contracts: [], docs: [],
+    advances: [], adjusts: [], payrolls: [], imports: [], codeMap: {}
+  };
+}
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(DB_KEY); } catch (e) { STORAGE_OK = false; }
+  if (!raw) { db = blankDB(); seedDemo(); save(); return; }
+  try { db = Object.assign(blankDB(), JSON.parse(raw)); }
+  catch (e) { db = blankDB(); }
+  db.settings = Object.assign(blankDB().settings, db.settings || {});
+  ['departments', 'titles', 'shifts', 'employees', 'punches', 'leaves', 'holidays', 'contracts', 'docs', 'advances', 'adjusts', 'payrolls', 'imports'].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
+  if (!db.overrides || typeof db.overrides !== 'object') db.overrides = {};
+  if (!db.codeMap || typeof db.codeMap !== 'object') db.codeMap = {};
+}
+function save() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  catch (e) { STORAGE_OK = false; toast('مش قادر يحفظ على المتصفح ده. اعمل «حفظ نسخة» قبل ما تقفل.', true); }
+}
+
+/* ---------- بيانات تجريبية: شركة ---------- */
+function seedDemo() {
+  const s = db.settings;
+  s.demo = true;
+  s.companyName = 'شركة النيل للتجارة';
+  const t = todayISO(), mk = monthKey(t), yr = t.slice(0, 4);
+  const deps = [
+    ['الإدارة', 'مدير عام'],
+    ['الحسابات', 'مدير حسابات'],
+    ['المبيعات', 'مندوب مبيعات'],
+    ['الهندسة', 'مهندس'],
+    ['الموارد البشرية', 'موارد بشرية'],
+    ['الشؤون الإدارية', 'إداري']
+  ];
+  db.departments = deps.map(d => ({ id: uid('dep'), name: d[0] }));
+  db.titles = deps.map((d, i) => ({ id: uid('ttl'), name: d[1], deptId: db.departments[i].id }));
+  db.titles.push({ id: uid('ttl'), name: 'محاسب', deptId: db.departments[1].id });
+  db.titles.push({ id: uid('ttl'), name: 'فني', deptId: db.departments[3].id });
+  db.titles.push({ id: uid('ttl'), name: 'سكرتير', deptId: db.departments[5].id });
+
+  const sh1 = { id: uid('sh'), name: 'صباحي', start: '09:00', end: '17:00', grace: 10, days: [6, 0, 1, 2, 3, 4] };
+  const sh2 = { id: uid('sh'), name: 'مسائي', start: '14:00', end: '22:00', grace: 10, days: [6, 0, 1, 2, 3, 4] };
+  db.shifts = [sh1, sh2];
+
+  const people = [
+    ['أحمد سيد', 'مدير عام', 0, 'monthly', 20000, sh1.id, '1234'],
+    ['سارة إبراهيم', 'مدير حسابات', 1, 'monthly', 12000, sh1.id, '2345'],
+    ['نورهان مصطفى', 'محاسب', 1, 'monthly', 8000, sh1.id, '3456'],
+    ['محمود عبد الله', 'مهندس', 3, 'monthly', 11000, sh1.id, '4567'],
+    ['كريم فتحي', 'مندوب مبيعات', 2, 'monthly', 7000, sh1.id, '5678'],
+    ['مصطفى كامل', 'فني', 3, 'daily', 400, sh2.id, '6789'],
+    ['حسن علي', 'إداري', 5, 'monthly', 6500, sh1.id, '7890'],
+    ['عمرو صلاح', 'سكرتير', 5, 'hourly', 45, sh2.id, '8901'],
+    ['منى عادل', 'موارد بشرية', 4, 'monthly', 9000, sh1.id, '9012']
+  ];
+  db.employees = people.map((p, i) => ({
+    id: uid('emp'), name: p[0], job: p[1], phone: '010' + (10000000 + i * 1234567).toString().slice(0, 8),
+    wageType: p[3], wage: p[4], startDate: (Number(yr) - 1) + '-03-01', active: true, pin: p[6],
+    shiftId: p[5], code: 'EMP-' + pad2(i + 1),
+    deptId: db.departments[p[2]].id, titleId: '', managerId: '',
+    annualDays: s.annualDays
+  }));
+  // المدير العام مدير الكل، ورؤساء الأقسام مديرين لموظفين قسمهم
+  const boss = db.employees[0].id;
+  const heads = {};
+  db.employees.forEach((e, i) => {
+    if (i === 0) return;
+    if (!heads[e.deptId]) { heads[e.deptId] = e.id; e.managerId = boss; }
+    else e.managerId = heads[e.deptId];
+  });
+  db.employees.forEach(e => {
+    const ttl = db.titles.find(x => x.deptId === e.deptId && x.name === e.job);
+    e.titleId = ttl ? ttl.id : '';
+  });
+  db.departments.forEach(d => { d.managerId = db.employees.find(e => e.deptId === d.id)?.id || ''; });
+
+  // بصمات شهرين
+  let rnd = 20261230;
+  const r = () => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd / 2147483648; };
+  const from = shiftMonth(mk, -1) + '-01';
+  db.punches = [];
+  db.employees.forEach(emp => {
+    const sh = db.shifts.find(x => x.id === emp.shiftId) || sh1;
+    let d = from;
+    while (d < t) {
+      if (sh.days.includes(parseISO(d).getDay()) && r() > 0.07) {
+        const late = r() > 0.75 ? Math.floor(r() * 35) : Math.floor(r() * 5);
+        const extra = r() > 0.82 ? Math.floor(r() * 70) : 0;
+        const base = parseISO(d).getTime();
+        db.punches.push({ id: uid('p'), empId: emp.id, type: 'in', ts: base + (toMin(sh.start) + late) * 60000 });
+        db.punches.push({ id: uid('p'), empId: emp.id, type: 'out', ts: base + (toMin(sh.end) + extra) * 60000 });
+      }
+      d = addDays(d, 1);
+    }
+  });
+
+  // عقود
+  db.contracts = [
+    { id: uid('c'), empId: db.employees[5].id, start: (Number(yr) - 1) + '-01-01', end: addDays(t, 18), note: 'عقد سنة قابل للتجديد' },
+    { id: uid('c'), empId: db.employees[4].id, start: (Number(yr) - 1) + '-06-01', end: addDays(t, 210), note: 'عقد يومية' },
+    { id: uid('c'), empId: db.employees[0].id, start: (Number(yr) - 2) + '-01-01', end: addDays(t, 320), note: 'عقد دائم' }
+  ];
+  // مستندات
+  db.docs = [
+    { id: uid('d'), empId: db.employees[4].id, title: 'رخصة قيادة', expiry: addDays(t, 11), note: 'لازم تتجدد' },
+    { id: uid('d'), empId: db.employees[2].id, title: 'بطاقة رقم قومي', expiry: addDays(t, 240), note: '' },
+    { id: uid('d'), empId: db.employees[3].id, title: 'شهادة تأمينات', expiry: addDays(t, 25), note: '' }
+  ];
+  // إجازات
+  db.leaves = [
+    { id: uid('lv'), empId: db.employees[2].id, type: 'annual', from: addDays(t, 3), to: addDays(t, 5), days: 3, note: 'ظروف عائلية', status: 'pending', createdAt: Date.now() },
+    { id: uid('lv'), empId: db.employees[5].id, type: 'unpaid', from: addDays(t, 1), to: addDays(t, 2), days: 2, note: 'مشوار خارج البلد', status: 'pending', createdAt: Date.now() },
+    { id: uid('lv'), empId: db.employees[1].id, type: 'annual', from: shiftMonth(mk, -1) + '-12', to: shiftMonth(mk, -1) + '-14', days: 3, note: '', status: 'approved', decidedAt: Date.now() },
+    { id: uid('lv'), empId: db.employees[6].id, type: 'sick', from: shiftMonth(mk, -1) + '-20', to: shiftMonth(mk, -1) + '-21', days: 2, note: 'إنفلونزا', status: 'approved', decidedAt: Date.now() }
+  ];
+  // أعياد رسمية
+  db.holidays = [
+    { id: uid('h'), date: yr + '-01-07', name: 'عيد الميلاد المجيد' },
+    { id: uid('h'), date: yr + '-01-25', name: 'ثورة 25 يناير' },
+    { id: uid('h'), date: yr + '-04-25', name: 'عيد تحرير سيناء' },
+    { id: uid('h'), date: yr + '-10-06', name: 'عيد القوات المسلحة' },
+    { id: uid('h'), date: yr + '-12-25', name: 'عيد الشركة' }
+  ];
+  db.advances = [
+    { id: uid('adv'), empId: db.employees[0].id, date: mk + '-03', amount: 1000, note: 'سلفة' },
+    { id: uid('adv'), empId: db.employees[3].id, date: mk + '-07', amount: 400, note: 'سلفة' }
+  ];
+  db.adjusts = [
+    { id: uid('adj'), empId: db.employees[1].id, date: mk + '-05', type: 'bonus', amount: 500, note: 'مكافأة تحقيق هدف' }
+  ];
+}
+
+/* ---------- تنظيم الشركة ---------- */
+function empById(id) { return db.employees.find(e => e.id === id); }
+function deptById(id) { return db.departments.find(d => d.id === id); }
+function titleById(id) { return db.titles.find(t => t.id === id); }
+function deptName(id) { const d = deptById(id); return d ? d.name : 'بدون قسم'; }
+function managerName(emp) { const m = empById(emp.managerId); return m ? m.name : '—'; }
+function empsOfDept(id) { return db.employees.filter(e => e.deptId === id); }
+function shiftOf(emp) {
+  const s = db.shifts.find(x => x.id === (emp && emp.shiftId));
+  if (s) return s;
+  return { id: '', name: 'افتراضي', start: db.settings.defaultStart, end: db.settings.defaultEnd, grace: 0, days: db.settings.workDays };
+}
+function shiftBounds(sh) {
+  const a = toMin(sh.start);
+  let b = toMin(sh.end);
+  if (b <= a) b += 1440;
+  return [a, b];
+}
+function dayStartMs(date) { return parseISO(date).getTime(); }
+function holidayOn(date) { return db.holidays.find(h => h.date === date); }
+function contractOf(empId) {
+  const list = db.contracts.filter(c => c.empId === empId).sort((a, b) => (b.end || '').localeCompare(a.end || ''));
+  return list[0] || null;
+}
+function contractDaysLeft(c) { return c && c.end ? daysBetween(todayISO(), c.end) : null; }
+function expiringContracts() {
+  const lim = Number(db.settings.contractWarnDays) || 60;
+  return db.contracts.filter(c => {
+    const d = contractDaysLeft(c);
+    return d != null && d <= lim;
+  }).map(c => ({ c, days: contractDaysLeft(c), emp: empById(c.empId) })).filter(x => x.emp)
+    .sort((a, b) => a.days - b.days);
+}
+function expiringDocs() {
+  const lim = Number(db.settings.docWarnDays) || 30;
+  return db.docs.filter(d => d.expiry && daysBetween(todayISO(), d.expiry) <= lim)
+    .map(d => ({ d, days: daysBetween(todayISO(), d.expiry), emp: empById(d.empId) })).filter(x => x.emp)
+    .sort((a, b) => a.days - b.days);
+}
+
+/* ---------- الإجازات ---------- */
+const LEAVE_TYPES = { annual: 'سنوية', sick: 'مرضية', unpaid: 'بدون أجر' };
+function approvedLeaveOn(empId, date) {
+  return db.leaves.find(l => l.empId === empId && l.status === 'approved' && date >= l.from && date <= l.to) || null;
+}
+function leavesOf(empId, status) {
+  return db.leaves.filter(l => l.empId === empId && (!status || l.status === status)).sort((a, b) => b.from.localeCompare(a.from));
+}
+function leaveUsed(empId, type, year) {
+  return db.leaves.filter(l => l.empId === empId && l.type === type && l.status === 'approved' && l.from.slice(0, 4) === String(year))
+    .reduce((s, l) => s + (Number(l.days) || 0), 0);
+}
+function leaveEntitlement(emp, type) {
+  if (type === 'annual') return Number(emp.annualDays) || Number(db.settings.annualDays) || 21;
+  if (type === 'sick') return Number(db.settings.sickDays) || 14;
+  return null;
+}
+function leaveBalance(emp, type, year) {
+  const ent = leaveEntitlement(emp, type);
+  if (ent == null) return null;
+  return ent - leaveUsed(emp.id, type, year || new Date().getFullYear());
+}
+function pendingLeaves() { return db.leaves.filter(l => l.status === 'pending').sort((a, b) => a.from.localeCompare(b.from)); }
+
+/* ---------- حساب الحضور ---------- */
+function punchesOf(empId, date) {
+  return db.punches.filter(p => p.empId === empId && (p.day || tsToDate(p.ts)) === date).sort((a, b) => a.ts - b.ts);
+}
+function dayRecord(emp, date, sh) {
+  sh = sh || shiftOf(emp);
+  const [s0, e0] = shiftBounds(sh);
+  const dow = parseISO(date).getDay();
+  const scheduled = (sh.days || db.settings.workDays).includes(dow);
+  const hol = holidayOn(date);
+  const lv = approvedLeaveOn(emp.id, date);
+  const ov = db.overrides[emp.id + '|' + date] || null;
+  const rec = {
+    empId: emp.id, date, dow, scheduled, holiday: !!hol, leave: lv ? lv.type : null,
+    status: scheduled ? 'absent' : 'off',
+    inMin: null, outMin: null, workedMin: 0, lateMin: 0, earlyMin: 0, otMin: 0,
+    schedStart: s0, schedEnd: e0, note: '', manual: !!ov
+  };
+  if (ov) {
+    rec.note = ov.note || '';
+    if (ov.status) rec.status = ov.status;
+    if (ov.in) rec.inMin = toMin(ov.in);
+    if (ov.out) rec.outMin = toMin(ov.out);
+    if (rec.inMin != null && rec.outMin != null && rec.outMin > rec.inMin) rec.workedMin = rec.outMin - rec.inMin;
+    rec.lateMin = rec.inMin != null ? Math.max(0, rec.inMin - (s0 + (sh.grace || 0))) : 0;
+    rec.earlyMin = rec.outMin != null ? Math.max(0, e0 - rec.outMin) : 0;
+    rec.otMin = rec.outMin != null ? Math.max(0, rec.outMin - e0) : 0;
+    if (ov.otMin != null) rec.otMin = Math.max(0, Number(ov.otMin) || 0);
+    return rec;
+  }
+  const ps = punchesOf(emp.id, date);
+  const ins = ps.filter(p => p.type === 'in');
+  const outs = ps.filter(p => p.type === 'out');
+  if (ins.length) rec.inMin = Math.round((ins[0].ts - dayStartMs(date)) / 60000);
+  if (outs.length) {
+    const last = outs[outs.length - 1];
+    let om = Math.round((last.ts - dayStartMs(date)) / 60000);
+    if (om < (rec.inMin == null ? s0 : rec.inMin)) om += 1440;
+    rec.outMin = om;
+  }
+  if (rec.inMin != null && rec.outMin != null && rec.outMin > rec.inMin) rec.workedMin = rec.outMin - rec.inMin;
+  if (rec.inMin != null) { rec.status = 'present'; rec.lateMin = Math.max(0, rec.inMin - (s0 + (sh.grace || 0))); }
+  else if (rec.outMin != null) rec.status = 'present';
+  if (rec.outMin != null && rec.inMin != null) {
+    rec.earlyMin = Math.max(0, e0 - rec.outMin);
+    rec.otMin = Math.max(0, rec.outMin - e0);
+  }
+  if (!ins.length && !outs.length) {
+    if (hol) rec.status = 'holiday';
+    else if (lv) rec.status = lv.type === 'unpaid' ? 'unpaid' : 'leave';
+    else if (!scheduled) rec.status = 'off';
+    else if (date === todayISO() && nowMin() < e0) rec.status = 'waiting';
+    else rec.status = 'absent';
+  }
+  return rec;
+}
+function monthRecords(emp, mk) {
+  const sh = shiftOf(emp);
+  const stop = mk === monthKey(todayISO()) ? todayISO() : mk + '-' + pad2(daysInMonth(mk));
+  return monthDays(mk).filter(d => d <= stop).map(d => dayRecord(emp, d, sh));
+}
+function monthStats(emp, mk) {
+  const recs = monthRecords(emp, mk);
+  const st = { days: recs.length, present: 0, absent: 0, off: 0, leave: 0, unpaid: 0, holiday: 0, waiting: 0, workedMin: 0, lateMin: 0, otMin: 0, earlyMin: 0, lateDays: 0 };
+  recs.forEach(r => {
+    if (r.status === 'present') st.present++;
+    else if (r.status === 'absent') st.absent++;
+    else if (r.status === 'leave') st.leave++;
+    else if (r.status === 'unpaid') st.unpaid++;
+    else if (r.status === 'holiday') st.holiday++;
+    else if (r.status === 'waiting') st.waiting++;
+    else st.off++;
+    st.workedMin += r.workedMin; st.lateMin += r.lateMin; st.otMin += r.otMin; st.earlyMin += r.earlyMin;
+    if (r.lateMin > 0) st.lateDays++;
+  });
+  st.hours = st.workedMin / 60;
+  st.paidDays = st.present + st.leave + st.holiday;
+  return st;
+}
+function advancesInMonth(empId, mk) { return db.advances.filter(a => a.empId === empId && monthKey(a.date) === mk); }
+function advancesAll(empId) { return db.advances.filter(a => a.empId === empId); }
+function advanceBalance(empId) {
+  const total = advancesAll(empId).reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  let repaid = 0;
+  db.payrolls.filter(p => p.status === 'closed').forEach(p => (p.lines || []).forEach(l => { if (l.empId === empId) repaid += Number(l.adv) || 0; }));
+  return total - repaid;
+}
+function hourlyRateOf(emp) {
+  const w = Number(emp.wage) || 0, dh = Number(db.settings.dayHours) || 8;
+  if (emp.wageType === 'hourly') return w;
+  if (emp.wageType === 'daily') return w / dh;
+  return w / ((Number(db.settings.absenceDivisor) || 30) * dh);
+}
+function payLine(emp, mk) {
+  const st = monthStats(emp, mk);
+  const hr = hourlyRateOf(emp);
+  const div = Number(db.settings.absenceDivisor) || 30;
+  let base = 0, absenceDed = 0;
+  if (emp.wageType === 'monthly') { base = Number(emp.wage) || 0; absenceDed = (st.absent + st.unpaid) * (base / div); }
+  else if (emp.wageType === 'daily') { base = st.paidDays * (Number(emp.wage) || 0); }
+  else { base = st.hours * (Number(emp.wage) || 0); }
+  const otPay = (st.otMin / 60) * hr * (Number(db.settings.overtimeRate) || 1.5);
+  const lateDed = db.settings.deductLate ? st.lateMin * (hr / 60) : 0;
+  const advList = advancesInMonth(emp.id, mk);
+  const adv = advList.reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  const adj = db.adjusts.filter(a => a.empId === emp.id && monthKey(a.date) === mk);
+  const bonus = adj.filter(a => a.type === 'bonus').reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  const otherDed = adj.filter(a => a.type === 'deduct').reduce((s, a) => s + (Number(a.amount) || 0), 0);
+  const net = base - absenceDed + otPay + bonus - lateDed - otherDed - adv;
+  return {
+    empId: emp.id, name: emp.name, job: emp.job, deptId: emp.deptId, wageType: emp.wageType, wage: Number(emp.wage) || 0,
+    present: st.present, absent: st.absent, leave: st.leave, unpaid: st.unpaid, holiday: st.holiday,
+    hours: st.hours, lateMin: st.lateMin, otMin: st.otMin,
+    base, absenceDed, otPay, lateDed, bonus, otherDed, adv, net, advCount: advList.length
+  };
+}
+function payrollTotals(lines) {
+  const t = { base: 0, absenceDed: 0, otPay: 0, lateDed: 0, bonus: 0, otherDed: 0, adv: 0, net: 0, count: lines.length };
+  lines.forEach(l => Object.keys(t).forEach(k => { if (k !== 'count') t[k] += Number(l[k]) || 0; }));
+  return t;
+}
+function getPayroll(mk) { return db.payrolls.find(p => p.month === mk); }
+function runPayroll(mk) {
+  const lines = db.employees.filter(e => e.active).map(e => payLine(e, mk));
+  let p = getPayroll(mk);
+  if (p) { p.lines = lines; p.ranAt = Date.now(); }
+  else { p = { id: uid('pr'), month: mk, status: 'draft', lines, ranAt: Date.now(), closedAt: null }; db.payrolls.push(p); }
+  save(); return p;
+}
+
+/* ---------- واجهة عامة ---------- */
+const VIEWS = [
+  { id: 'home', label: 'الرئيسية', title: 'الرئيسية', sub: 'ملخص الشركة النهاردة', icon: '<path d="M3 11.5 12 3l9 8.5"/><path d="M5.5 10.5V21h13V10.5"/><path d="M9.5 21v-6h5v6"/>' },
+  { id: 'clock', label: 'الحضور', title: 'الحضور والانصراف', sub: 'الموظف يختار اسمه ويبصم', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>' },
+  { id: 'import', label: 'استيراد البصمة', title: 'استيراد بصمة الماكينة', sub: 'ملف الماكينة ← تايم شيت', icon: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>' },
+  { id: 'employees', label: 'الموظفين', title: 'الموظفين', sub: 'الأقسام والوظائف والمديرين', icon: '<path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/><path d="M17 4.3a3.4 3.4 0 0 1 0 6.4M22 20v-1.5a4 4 0 0 0-3-3.8"/>' },
+  { id: 'org', label: 'الأقسام', title: 'الأقسام والوظائف', sub: 'هيكل الشركة', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/>' },
+  { id: 'shifts', label: 'الورديات', title: 'الورديات', sub: 'مواعيد العمل ومين نازل النهاردة', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/>' },
+  { id: 'timesheet', label: 'التايم شيت', title: 'التايم شيت', sub: 'يوم بيوم وشهر بشهر', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 17h6"/>' },
+  { id: 'leaves', label: 'الإجازات', title: 'الإجازات والأعياد', sub: 'طلبات وأرصدة وأعياد رسمية', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M12 13v4M10 15h4"/>' },
+  { id: 'contracts', label: 'العقود والمستندات', title: 'العقود والمستندات', sub: 'تواريخ الانتهاء والتنبيهات', icon: '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h6M9 17h4"/>' },
+  { id: 'money', label: 'السلف والخصم', title: 'السلف والخصومات', sub: 'سلف ومكافآت وخصومات', icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>' },
+  { id: 'payroll', label: 'المرتبات', title: 'مسير المرتبات', sub: 'حساب الشهر وقسيمة كل موظف', icon: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6M9 15h3"/>' },
+  { id: 'reports', label: 'التقارير', title: 'التقارير', sub: 'حضور وتأخير وإجازات وتكلفة', icon: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>' },
+  { id: 'settings', label: 'الإعدادات', title: 'الإعدادات والنسخ', sub: 'اسم الشركة والنسخ الاحتياطي', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>' }
+];
+const MOBILE_NAV = ['home', 'clock', 'employees', 'leaves', 'more'];
+
+function svg(path, sz) { return '<svg width="' + (sz || 20) + '" height="' + (sz || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
+function viewDef(id) { return VIEWS.find(v => v.id === id) || VIEWS[0]; }
+
+function renderShell() {
+  $('#nav').innerHTML = VIEWS.map(v => '<button class="nav-item" data-nav="' + v.id + '">' + svg(v.icon) + '<span>' + v.label + '</span></button>').join('');
+  $('#mnav').innerHTML = MOBILE_NAV.map(id => {
+    if (id === 'more') return '<button class="mnav-item" data-action="moreSheet">' + svg('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', 19) + '<span>المزيد</span></button>';
+    const v = viewDef(id);
+    return '<button class="mnav-item" data-nav="' + id + '">' + svg(v.icon, 19) + '<span>' + v.label + '</span></button>';
+  }).join('');
+  $('#brandName').textContent = db.settings.companyName || 'الموارد البشرية';
+  $('#sideFoot').textContent = STORAGE_OK ? 'البيانات محفوظة على الجهاز' : 'تحذير: المتصفح مش بيحفظ البيانات';
+}
+
+let currentView = 'home';
+function route() {
+  const h = (location.hash || '#/home').replace(/^#\/?/, '').split('?')[0] || 'home';
+  const v = viewDef(h);
+  currentView = v.id;
+  $('#pageTitle').textContent = v.title;
+  $('#pageSub').textContent = v.sub;
+  $$('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v.id));
+  closeModal();
+  const fn = window['view_' + v.id];
+  $('#view').innerHTML = fn ? fn() : '<div class="empty">—</div>';
+  window.scrollTo(0, 0);
+}
+function go(id) { if (('#' + '/' + id) === location.hash) route(); else location.hash = '#/' + id; }
+
+function toast(msg, isErr) {
+  const w = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  w.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- modal ---------- */
+let modalOnClose = null;
+function openModal(opt) {
+  $('#modalTitle').textContent = opt.title || '';
+  $('#modalBody').innerHTML = opt.body || '';
+  $('#modalFoot').innerHTML = opt.foot || '';
+  $('#modal').className = 'modal' + (opt.wide ? ' wide' : '');
+  $('#overlay').classList.add('open');
+  modalOnClose = opt.onClose || null;
+  if (opt.after) setTimeout(opt.after, 30);
+}
+function closeModal() {
+  if (!$('#overlay').classList.contains('open')) return;
+  $('#overlay').classList.remove('open');
+  const cb = modalOnClose; modalOnClose = null;
+  if (cb) cb();
+}
+function confirmBox(title, text, okLabel, fn) {
+  openModal({
+    title: title,
+    body: '<p style="margin:0;font-size:14px;line-height:1.7">' + esc(text) + '</p>',
+    foot: '<button class="btn btn-danger" data-action="confirmYes">' + esc(okLabel) + '</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+  window.__confirmFn = fn;
+}
+function moreSheet() {
+  const rest = VIEWS.filter(v => !MOBILE_NAV.includes(v.id));
+  openModal({
+    title: 'باقي الشاشات',
+    body: '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">' + rest.map(v =>
+      '<button class="btn" data-nav="' + v.id + '" style="justify-content:flex-start;min-height:52px">' + svg(v.icon, 18) + esc(v.label) + '</button>').join('') + '</div>',
+    foot: '<button class="btn" data-close="1">إغلاق</button>'
+  });
+}
+
+/* ---------- الرئيسية ---------- */
+function view_home() {
+  const t = todayISO(), mk = monthKey(t);
+  const act = db.employees.filter(e => e.active);
+  const recs = act.map(e => dayRecord(e, t));
+  const present = recs.filter(r => r.status === 'present').length;
+  const absent = recs.filter(r => r.status === 'absent').length;
+  const onLeave = recs.filter(r => r.status === 'leave' || r.status === 'unpaid').length;
+  const waiting = recs.filter(r => r.status === 'waiting').length;
+  const onNow = recs.filter(r => r.inMin != null && (r.outMin == null || r.outMin < r.inMin)).length;
+  const lines = act.map(e => payLine(e, mk));
+  const tot = payrollTotals(lines);
+  const due = getPayroll(mk);
+  const pend = pendingLeaves();
+  const cExp = expiringContracts();
+  const dExp = expiringDocs();
+  const alerts = []
+    .concat(pend.length ? [{ cls: 'warn', txt: pend.length + ' طلب إجازة مستني موافقتك', nav: 'leaves' }] : [])
+    .concat(cExp.map(x => ({ cls: x.days < 0 ? 'danger' : 'warn', txt: 'عقد ' + x.emp.name + (x.days < 0 ? ' منتهي من ' + Math.abs(x.days) + ' يوم' : ' بينتهي بعد ' + x.days + ' يوم'), nav: 'contracts' })))
+    .concat(dExp.map(x => ({ cls: x.days < 0 ? 'danger' : 'warn', txt: x.d.title + ' — ' + x.emp.name + (x.days < 0 ? ' منتهي' : ' بينتهي بعد ' + x.days + ' يوم'), nav: 'contracts' })));
+  return ''
+    + (db.settings.demo ? demoBar() : '')
+    + '<div class="clock-hero">'
+    + '  <div class="ch-top"><div><div class="ch-time" id="liveClock">' + hm(nowMin()) + '</div><div class="ch-date">' + dateAr(t) + (holidayOn(t) ? ' · ' + esc(holidayOn(t).name) : '') + '</div></div>'
+    + '  <div class="ch-badge">' + esc(db.settings.companyName || 'شركتك') + '</div></div>'
+    + '  <div class="ch-strip">'
+    + '    <div>حاضر<b>' + present + ' / ' + act.length + '</b></div>'
+    + '    <div>في إجازة<b>' + onLeave + '</b></div>'
+    + '    <div>' + (waiting ? 'لسه ما بصمش<b>' + waiting + '</b></div><div>غايب<b>' + absent + '</b></div>' : 'غايب<b>' + absent + '</b></div>')
+    + '    <div>على الشغل دلوقتي<b>' + onNow + '</b></div>'
+    + '  </div>'
+    + '</div>'
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '  <div class="kpi accent"><div class="k-label">تكلفة مرتبات ' + monthLabel(mk) + '</div><div class="k-value">' + money(tot.net) + '</div><div class="k-note">' + esc(db.settings.currency) + ' · ' + tot.count + ' موظف · ' + (due ? (due.status === 'closed' ? 'الشهر معتمد' : 'مسير مبدئي') : 'لسه ما اتعملش مسير') + '</div></div>'
+    + '  <div class="kpi"><div class="k-label">ساعات العمل الشهر</div><div class="k-value">' + num(lines.reduce((s, l) => s + l.hours, 0), 1) + '</div><div class="k-note">ساعة فعلية</div></div>'
+    + '  <div class="kpi"><div class="k-label">إجازات مستنية</div><div class="k-value">' + pend.length + '</div><div class="k-note">' + (pend.length ? 'محتاجة قرار منك' : 'مفيش طلبات') + '</div></div>'
+    + '  <div class="kpi"><div class="k-label">الأقسام والموظفين</div><div class="k-value">' + db.departments.length + ' / ' + act.length + '</div><div class="k-note">' + act.length + ' موظف · ' + db.titles.length + ' وظيفة</div></div>'
+    + '</div>'
+    + (alerts.length ? '<div class="card card-pad" style="margin-bottom:14px"><div class="section-title">' + svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', 18) + ' محتاج انتباهك</div>'
+      + alerts.slice(0, 6).map(a => '<button class="row-between" data-nav="' + a.nav + '" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-2);padding:9px 0;text-align:right">'
+        + '<span class="small">' + esc(a.txt) + '</span><span class="badge ' + (a.cls === 'danger' ? 'badge-danger' : 'badge-warn') + '">' + (a.cls === 'danger' ? 'متأخر' : 'قريب') + '</span></button>').join('')
+      + '</div>' : '')
+    + '<div class="grid-2">'
+    + '  <div class="card card-pad"><div class="section-title">' + svg('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>', 18) + ' مين في الشغل النهاردة</div>' + homeToday(recs) + '</div>'
+    + '  <div class="card card-pad"><div class="section-title">' + svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/>', 18) + ' الأقسام</div>' + homeDepts() + '</div>'
+    + '</div>'
+    + '<div class="row" style="margin-top:14px">'
+    + '  <button class="btn btn-primary" data-nav="clock">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>', 18) + ' شاشة الحضور</button>'
+    + '  <button class="btn" data-nav="leaves">الإجازات' + (pend.length ? ' (' + pend.length + ')' : '') + '</button>'
+    + '  <button class="btn" data-nav="payroll">مسير المرتبات</button>'
+    + '</div>';
+}
+function demoBar() {
+  return '<div class="demo-bar">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 16)
+    + ' البيانات اللي شايفها تجريبية لشركة وهمية عشان تشوف البرنامج شغال. امسحها وابدأ بشركتك.'
+    + '<button class="db-act" data-action="clearDemo">امسح التجريبي</button></div>';
+}
+function homeToday(recs) {
+  if (!recs.length) return '<div class="empty">مفيش موظفين لسه</div>';
+  return recs.slice(0, 6).map(r => {
+    const e = empById(r.empId);
+    const st = r.status === 'present' ? '<span class="badge badge-ok">حاضر</span>'
+      : r.status === 'absent' ? '<span class="badge badge-danger">غايب</span>'
+      : r.status === 'leave' ? '<span class="badge badge-info">إجازة</span>'
+      : r.status === 'unpaid' ? '<span class="badge badge-warn">بدون أجر</span>'
+      : r.status === 'holiday' ? '<span class="badge badge-info">عيد</span>'
+      : r.status === 'waiting' ? '<span class="badge badge-warn">لسه</span>' : '<span class="badge">راحة</span>';
+    const times = r.inMin != null ? hm(r.inMin) + (r.outMin != null ? ' → ' + outLabel(r.outMin) : ' → شغال') : '—';
+    return '<div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--line-2)"><div class="row" style="gap:9px">'
+      + '<div class="avatar' + (r.status === 'present' ? ' on' : '') + '">' + esc((e ? e.name : '?').trim().charAt(0)) + '</div>'
+      + '<div><div class="bold small">' + esc(e ? e.name : '—') + '</div><div class="tiny muted">' + esc(e ? deptName(e.deptId) : '') + ' · ' + times + (r.lateMin ? ' · متأخر ' + r.lateMin + ' د' : '') + '</div></div></div>' + st + '</div>';
+  }).join('') + '<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-nav="employees">كل الموظفين ←</button>';
+}
+function homeDepts() {
+  if (!db.departments.length) return '<div class="empty">مفيش أقسام</div>';
+  return db.departments.map(d => {
+    const n = empsOfDept(d.id).filter(e => e.active).length;
+    const mgr = empById(d.managerId);
+    return '<button class="row-between" data-nav="org" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-2);padding:9px 0;text-align:right">'
+      + '<div><div class="bold small">' + esc(d.name) + '</div><div class="tiny muted">' + (mgr ? 'المدير: ' + esc(mgr.name) : 'بدون مدير') + '</div></div>'
+      + '<span class="badge">' + n + ' موظف</span></button>';
+  }).join('');
+}
+
+/* ---------- شاشة الحضور ---------- */
+function view_clock() {
+  const t = todayISO();
+  const act = db.employees.filter(e => e.active);
+  const inNow = act.filter(e => { const r = dayRecord(e, t); return r.inMin != null && (r.outMin == null || r.outMin < r.inMin); }).length;
+  const tiles = act.map(e => {
+    const r = dayRecord(e, t);
+    const isIn = r.inMin != null && (r.outMin == null || r.outMin < r.inMin);
+    const last = r.inMin != null ? 'دخل ' + hm(r.inMin) : 'لسه ما بصمش';
+    return '<button class="emp-tile" data-action="punchOpen" data-id="' + e.id + '">'
+      + '<div class="et-top"><div class="avatar' + (isIn ? ' on' : '') + '">' + esc(e.name.trim().charAt(0)) + '</div>'
+      + '<div style="min-width:0"><div class="et-name">' + esc(e.name) + '</div><div class="et-job">' + esc(e.job || '') + ' · ' + esc(deptName(e.deptId)) + '</div></div></div>'
+      + '<div class="et-times">' + last + (r.outMin != null && r.inMin != null ? ' · خرج ' + outLabel(r.outMin) : '') + '</div>'
+      + (db.settings.demo && e.pin ? '<div class="pin-note">الرقم التجريبي: ' + esc(e.pin) + '</div>' : '')
+      + '<div class="et-state ' + (isIn ? 'in' : 'out') + '">' + (isIn ? svg('<path d="M20 6 9 17l-5-5"/>', 15) + ' شغال دلوقتي' : svg('<circle cx="12" cy="12" r="9"/>', 15) + ' بره الشغل') + '</div>'
+      + '</button>';
+  }).join('');
+  return ''
+    + (db.settings.demo ? demoBar() : '')
+    + '<div class="clock-hero"><div class="ch-top"><div><div class="ch-time">' + hm(nowMin()) + '</div><div class="ch-date">' + dateAr(t) + '</div></div>'
+    + '<div class="ch-badge">' + inNow + ' على الشغل</div></div>'
+    + '<div class="ch-strip"><div>الوردية الحالية<b>' + esc(shiftOf(act[0]).name) + '</b></div><div>بداية<b>' + esc(shiftOf(act[0]).start) + '</b></div><div>نهاية<b>' + esc(shiftOf(act[0]).end) + '</b></div></div></div>'
+    + '<div class="page-head"><div><h2 style="font-size:16px">اختار اسمك واضغط بصمة</h2><p>اضغط على اسمك، اكتب الرقم السري، وبعدها حضور أو انصراف.</p></div></div>'
+    + '<div class="row" style="margin-bottom:12px"><button class="btn" data-nav="import">' + svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 18) + ' استيراد بصمة الماكينة</button></div>'
+    + (act.length ? '<div class="emp-grid">' + tiles + '</div>' : '<div class="card"><div class="empty">' + svg('<path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/>', 40) + '<div>ضيف الموظفين الأول</div><button class="btn btn-primary" style="margin-top:12px" data-nav="employees">الموظفين</button></div></div>');
+}
+
+/* ---------- بصمة الموظف ---------- */
+let padState = { empId: null, digits: '' };
+function punchOpen(empId) {
+  const e = empById(empId);
+  if (!e) return;
+  padState = { empId, digits: '' };
+  const r = dayRecord(e, todayISO());
+  const isIn = r.inMin != null && (r.outMin == null || r.outMin < r.inMin);
+  const stateLine = isIn
+    ? '<div class="pad-hint" style="background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text)">مسجل حضور الساعة ' + hm(r.inMin) + ' — اضغط «انصراف» لما يمشي</div>'
+    : (r.inMin != null ? '<div class="pad-hint">سجل انصراف الساعة ' + outLabel(r.outMin) + '</div>' : '');
+  if (!e.pin) return punchActions(empId);
+  openModal({
+    title: 'بصمة ' + e.name,
+    body: '<div class="pad-wrap">'
+      + '<div class="pad-who"><div class="avatar on">' + esc(e.name.trim().charAt(0)) + '</div><div><div class="nm">' + esc(e.name) + '</div><div class="tiny muted">' + esc(e.job || '') + ' · ' + esc(deptName(e.deptId)) + '</div></div></div>'
+      + stateLine
+      + '<div class="pad-dots" id="padDots"></div>'
+      + '<div class="pad-err" id="padErr"></div>'
+      + (db.settings.demo && e.pin ? '<div class="pad-hint">الرقم السري التجريبي: ' + esc(e.pin) + '</div>' : '')
+      + '<div class="pad-keys">'
+      + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button class="pad-key" data-action="padKey" data-k="' + n + '">' + n + '</button>').join('')
+      + '<button class="pad-key" data-action="padClear">مسح</button><button class="pad-key" data-action="padKey" data-k="0">0</button><button class="pad-key" data-action="padBack">⌫</button>'
+      + '</div></div>',
+    foot: '<button class="btn btn-primary" style="flex:1;min-height:56px;font-size:16px;font-weight:800" data-action="padPunch" data-type="in" data-id="' + e.id + '"' + (isIn ? ' disabled' : '') + '>حضور</button>'
+      + '<button class="btn" style="flex:1;min-height:56px;font-size:16px;font-weight:800;border-color:var(--accent);color:var(--accent-text)" data-action="padPunch" data-type="out" data-id="' + e.id + '"' + (isIn ? '' : ' disabled') + '>انصراف</button>'
+      + '<button class="btn" data-close="1">إلغاء</button>'
+  });
+  padRender();
+}
+function padRender(err) {
+  const d = $('#padDots'); if (!d) return;
+  const n = Math.max(4, padState.digits.length);
+  d.innerHTML = Array.from({ length: n }, (_, i) => '<span class="pad-dot' + (err ? ' err' : (i < padState.digits.length ? ' f' : '')) + '"></span>').join('');
+}
+function padKey(k) {
+  if (padState.digits.length >= 8) return;
+  padState.digits += k; padRender();
+  const box = $('#padErr'); if (box) box.textContent = '';
+}
+function padError(msg) {
+  padState.digits = '';
+  padRender(true);
+  const box = $('#padErr');
+  if (box) box.textContent = msg || 'الرقم السري غلط — جرّب تاني';
+  const dots = $('#padDots');
+  if (dots) { dots.classList.add('shake'); setTimeout(() => dots.classList.remove('shake'), 400); }
+  toast('الرقم السري غلط', true);
+}
+function padPunch(type, empId) {
+  const e = empById(empId);
+  if (!e) return;
+  if (!padState.digits) { padError('اكتب الرقم السري الأول'); return; }
+  if (padState.digits !== String(e.pin)) { padError(); return; }
+  padState.digits = '';
+  punchDo(empId, type);
+}
+function punchActions(empId) {
+  const e = empById(empId), t = todayISO(), r = dayRecord(e, t);
+  const isIn = r.inMin != null && (r.outMin == null || r.outMin < r.inMin);
+  const sh = shiftOf(e);
+  openModal({
+    title: e.name,
+    body: '<div class="pad-wrap">'
+      + '<div class="pad-who"><div class="avatar on">' + esc(e.name.trim().charAt(0)) + '</div><div><div class="nm">' + esc(e.name) + '</div><div class="tiny muted">' + esc(e.job || '') + ' · ' + esc(deptName(e.deptId)) + ' · ' + esc(sh.name) + ' ' + sh.start + '-' + sh.end + '</div></div></div>'
+      + '<div class="row" style="justify-content:space-between;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px">'
+      + '<div class="small">الساعة دلوقتي</div><div class="bold mono" style="font-size:18px">' + hm(nowMin()) + '</div></div>'
+      + (isIn ? '<div class="pad-hint" style="background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text)">مسجل حضور الساعة ' + hm(r.inMin) + '</div>' : '')
+      + (r.lateMin > 0 && !isIn ? '<div class="badge badge-warn">متأخر ' + r.lateMin + ' دقيقة</div>' : '')
+      + '</div>',
+    foot: isIn
+      ? '<button class="btn btn-primary" style="flex:1;min-height:56px;font-size:16px;font-weight:800" data-action="punchDo" data-type="out" data-id="' + e.id + '">انصراف</button><button class="btn" data-close="1">إلغاء</button>'
+      : '<button class="btn btn-primary" style="flex:1;min-height:56px;font-size:16px;font-weight:800" data-action="punchDo" data-type="in" data-id="' + e.id + '">حضور</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function businessDayFor(e) {
+  const sh = shiftOf(e);
+  const [, e0] = shiftBounds(sh);
+  const n = nowMin();
+  if (e0 > 1440 && n < (e0 - 1440) + 120) return addDays(todayISO(), -1);
+  return todayISO();
+}
+function punchDo(empId, type) {
+  const e = empById(empId);
+  if (!e) return;
+  const day = businessDayFor(e);
+  const r = dayRecord(e, day);
+  if (type === 'in' && r.inMin != null && (r.outMin == null || r.outMin < r.inMin)) { toast('مسجل حضور بالفعل النهاردة', true); return; }
+  if (type === 'out' && r.inMin == null) { toast('مفيش حضور مسجل النهاردة', true); return; }
+  db.punches.push({ id: uid('p'), empId, type, ts: Date.now(), day });
+  save();
+  const nr = dayRecord(e, day);
+  const isIn = type === 'in';
+  const big = isIn ? 'تم تسجيل حضورك' : 'تم تسجيل انصرافك';
+  const when = isIn ? hm(nr.inMin) : outLabel(nr.outMin);
+  const extra = isIn
+    ? (nr.lateMin > 0 ? 'متأخر ' + nr.lateMin + ' دقيقة عن ميعاد ' + shiftOf(e).start : 'في الميعاد')
+    : ('اشتغلت النهاردة ' + fmtDurAr(nr.workedMin) + (nr.otMin ? ' · إضافي ' + nr.otMin + ' دقيقة' : ''));
+  openModal({
+    title: '',
+    body: '<div style="text-align:center;padding:14px 6px 6px">'
+      + '<div style="width:96px;height:96px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">' + svg('<path d="M20 6 9 17l-5-5"/>', 52) + '</div>'
+      + '<div style="font-size:24px;font-weight:800;color:var(--accent-text);margin-bottom:6px">' + big + '</div>'
+      + '<div style="font-size:17px;font-weight:700;margin-bottom:4px">' + esc(e.name) + '</div>'
+      + '<div class="mono" style="font-size:30px;font-weight:800;margin:10px 0 4px">' + when + '</div>'
+      + '<div class="small muted">' + extra + '</div>'
+      + '<div class="tiny muted" style="margin-top:10px">' + dateAr(day) + ' · ' + esc(deptName(e.deptId)) + '</div>'
+      + '</div>',
+    foot: '<button class="btn btn-primary" style="flex:1;min-height:48px" data-action="punchDone">تمام</button>'
+  });
+  setTimeout(() => { if ($('#overlay').classList.contains('open')) { closeModal(); route(); } }, 5000);
+}
+
+/* ---------- الموظفين ---------- */
+function wageLabel(t) { return t === 'monthly' ? 'شهري' : t === 'daily' ? 'يومي' : 'بالساعة'; }
+function view_employees() {
+  const q = (window.__empFilter || '');
+  const list = db.employees.slice()
+    .filter(e => !q || e.name.indexOf(q) > -1 || (e.job || '').indexOf(q) > -1 || deptName(e.deptId).indexOf(q) > -1)
+    .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'ar'));
+  const rows = list.map(e => {
+    const sh = shiftOf(e), bal = advanceBalance(e.id), c = contractOf(e.id), dl = contractDaysLeft(c);
+    return '<tr>'
+      + '<td><div class="row" style="gap:9px"><div class="avatar">' + esc(e.name.trim().charAt(0)) + '</div><div><div class="bold small">' + esc(e.name) + '</div><div class="tiny muted">' + esc(e.job || '') + '</div></div></div></td>'
+      + '<td class="small">' + esc(deptName(e.deptId)) + '<div class="tiny muted">مديره: ' + esc(managerName(e)) + '</div></td>'
+      + '<td class="small mono">' + esc(e.phone || '—') + '</td>'
+      + '<td class="small">' + wageLabel(e.wageType) + ' · <b>' + money(e.wage) + '</b></td>'
+      + '<td class="small">' + esc(sh.name) + '</td>'
+      + '<td class="small">' + (c ? (c.end ? (dl < 0 ? '<span class="badge badge-danger">منتهي</span>' : dl <= (db.settings.contractWarnDays || 60) ? '<span class="badge badge-warn">' + dl + ' يوم</span>' : '<span class="badge badge-ok">ساري</span>') : '—') : '<span class="badge">بدون عقد</span>') + '</td>'
+      + '<td>' + (e.active ? '<span class="badge badge-ok">شغال</span>' : '<span class="badge">موقوف</span>') + '</td>'
+      + '<td><div class="row" style="gap:6px"><button class="icon-btn" data-action="empEdit" data-id="' + e.id + '">' + svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 16) + '</button>'
+      + '<button class="icon-btn" data-action="empToggle" data-id="' + e.id + '">' + svg(e.active ? '<path d="M18 6 6 18M6 6l12 12"/>' : '<path d="M20 6 9 17l-5-5"/>', 16) + '</button></div></td>'
+      + '</tr>';
+  }).join('');
+  const cards = list.map(e => {
+    const sh = shiftOf(e), c = contractOf(e.id), dl = contractDaysLeft(c);
+    return '<div class="card card-pad" style="padding:13px"><div class="row-between"><div class="row" style="gap:10px"><div class="avatar' + (e.active ? ' on' : '') + '">' + esc(e.name.trim().charAt(0)) + '</div>'
+      + '<div><div class="bold small">' + esc(e.name) + '</div><div class="tiny muted">' + esc(e.job || '') + ' · ' + esc(deptName(e.deptId)) + '</div></div></div>'
+      + (e.active ? '<span class="badge badge-ok">شغال</span>' : '<span class="badge">موقوف</span>') + '</div>'
+      + '<div class="row-between" style="margin-top:9px"><div class="tiny muted">' + wageLabel(e.wageType) + ' ' + money(e.wage) + ' · ' + esc(sh.name) + (c && dl != null ? ' · عقد ' + (dl < 0 ? 'منتهي' : dl + ' يوم') : '') + '</div>'
+      + '<div class="row" style="gap:6px"><button class="btn btn-sm" data-action="empEdit" data-id="' + e.id + '">تعديل</button><button class="btn btn-sm" data-action="empToggle" data-id="' + e.id + '">' + (e.active ? 'إيقاف' : 'تشغيل') + '</button></div></div></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + db.employees.filter(e => e.active).length + ' موظف شغال من ' + db.employees.length + '</h2><p>كل موظف تحت قسم ووظيفة ومدير، وله أجر ووردية ورقم سري.</p></div>'
+    + '<div class="row"><div class="search">' + svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 16) + '<input class="input" id="empSearch" placeholder="ابحث باسم أو قسم" value="' + esc(q) + '"></div>'
+    + '<button class="btn btn-primary" data-action="empNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' موظف جديد</button></div></div>'
+    + '<div class="card only-wide"><div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>القسم والمدير</th><th>التليفون</th><th>الأجر</th><th>الوردية</th><th>العقد</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="8"><div class="empty">مفيش موظفين</div></td></tr>') + '</tbody></table></div></div>'
+    + '<div class="only-phone"><div class="grid">' + (cards || '<div class="card"><div class="empty">مفيش موظفين</div></div>') + '</div></div>';
+}
+function empForm(id) {
+  const e = id ? empById(id) : null;
+  const depOpts = db.departments.map(d => '<option value="' + d.id + '"' + (e && e.deptId === d.id ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('');
+  const ttlOpts = db.titles.map(t => '<option value="' + t.id + '"' + (e && e.titleId === t.id ? ' selected' : '') + '>' + esc(t.name) + ' — ' + esc(deptName(t.deptId)) + '</option>').join('');
+  const mgrOpts = db.employees.filter(x => x.id !== (e ? e.id : '')).map(x => '<option value="' + x.id + '"' + (e && e.managerId === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('');
+  const shOpts = db.shifts.map(s => '<option value="' + s.id + '"' + (e && e.shiftId === s.id ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.start + '-' + s.end + ')</option>').join('');
+  openModal({
+    title: e ? 'تعديل ' + e.name : 'موظف جديد',
+    wide: true,
+    body: '<div class="form-grid">'
+      + '<label class="field"><span>الاسم</span><input class="input" id="fName" value="' + esc(e ? e.name : '') + '" placeholder="مثال: أحمد سيد"></label>'
+      + '<label class="field"><span>التليفون</span><input class="input" id="fPhone" inputmode="tel" value="' + esc(e ? e.phone : '') + '" placeholder="01xxxxxxxxx"></label>'
+      + '<label class="field"><span>القسم</span><select class="input" id="fDept"><option value="">بدون قسم</option>' + depOpts + '</select></label>'
+      + '<label class="field"><span>المسمى الوظيفي</span><select class="input" id="fTitle"><option value="">—</option>' + ttlOpts + '</select></label>'
+      + '<label class="field"><span>المدير المباشر</span><select class="input" id="fManager"><option value="">بدون</option>' + mgrOpts + '</select></label>'
+      + '<label class="field"><span>الوردية</span><select class="input" id="fShift"><option value="">افتراضي</option>' + shOpts + '</select></label>'
+      + '<label class="field"><span>نوع الأجر</span><select class="input" id="fType">'
+      + ['monthly', 'daily', 'hourly'].map(t => '<option value="' + t + '"' + (e && e.wageType === t ? ' selected' : '') + '>' + wageLabel(t) + '</option>').join('') + '</select></label>'
+      + '<label class="field"><span>قيمة الأجر (' + esc(db.settings.currency) + ')</span><input class="input" id="fWage" inputmode="decimal" value="' + (e ? e.wage : '') + '" placeholder="9000"></label>'
+      + '<label class="field"><span>تاريخ التعيين</span><input class="input" type="date" id="fStart" value="' + esc(e ? e.startDate : todayISO()) + '"></label>'
+      + '<label class="field"><span>رصيد الإجازة السنوية (يوم)</span><input class="input" id="fAnnual" inputmode="numeric" value="' + (e ? (e.annualDays || db.settings.annualDays) : db.settings.annualDays) + '"></label>'
+      + '<label class="field"><span>الرقم السري للبصمة (3-6 أرقام)</span><input class="input" id="fPin" inputmode="numeric" maxlength="6" value="' + esc(e ? e.pin : '') + '" placeholder="1234"></label>'
+      + '<label class="field"><span>الحالة</span><select class="input" id="fActive"><option value="1"' + (!e || e.active ? ' selected' : '') + '>شغال</option><option value="0"' + (e && !e.active ? ' selected' : '') + '>موقوف</option></select></label>'
+      + '</div>',
+    foot: (e ? '<button class="btn btn-danger" data-action="empDel" data-id="' + e.id + '">حذف</button>' : '')
+      + '<button class="btn btn-primary" data-action="empSave" data-id="' + (e ? e.id : '') + '">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function empSave(id) {
+  const name = $('#fName').value.trim();
+  if (!name) { toast('اكتب الاسم', true); return; }
+  const wage = Number($('#fWage').value) || 0;
+  if (wage <= 0) { toast('اكتب قيمة الأجر', true); return; }
+  const pin = $('#fPin').value.trim();
+  if (pin && !/^\d{3,6}$/.test(pin)) { toast('الرقم السري أرقام من 3 لـ 6', true); return; }
+  const tId = $('#fTitle').value;
+  const ttl = titleById(tId);
+  const obj = {
+    name, job: ttl ? ttl.name : '', phone: $('#fPhone').value.trim(),
+    deptId: $('#fDept').value || (ttl ? ttl.deptId : ''),
+    titleId: tId, managerId: $('#fManager').value || '',
+    wageType: $('#fType').value, wage, startDate: $('#fStart').value || todayISO(),
+    shiftId: $('#fShift').value || '', pin,
+    annualDays: Number($('#fAnnual').value) || Number(db.settings.annualDays) || 21,
+    active: $('#fActive').value === '1'
+  };
+  if (id) Object.assign(empById(id), obj);
+  else db.employees.push(Object.assign({ id: uid('emp'), code: 'EMP-' + pad2(db.employees.length + 1) }, obj));
+  save(); closeModal(); route(); toast('تم الحفظ');
+}
+function empToggle(id) {
+  const e = empById(id); if (!e) return;
+  if (e.active) {
+    confirmBox('إيقاف ' + e.name, 'هيتوقف عن الظهور في شاشة الحضور ومش هيدخل مسير المرتبات الجديد. بياناته القديمة بتفضل زي ما هي.', 'أوقف الموظف', () => {
+      e.active = false; save(); route(); toast('تم إيقاف ' + e.name);
+    });
+  } else { e.active = true; save(); route(); toast('تم تشغيل ' + e.name); }
+}
+function empDel(id) {
+  const e = empById(id); if (!e) return;
+  confirmBox('حذف ' + e.name, 'هيتحذف الموظف وكل بصماته وسلفه وإجازاته وعقده ومستنداته نهائي. لو عايز تحتفظ بالتاريخ أوقفه بدل ما تحذفه.', 'احذف نهائي', () => {
+    db.employees = db.employees.filter(x => x.id !== id);
+    db.punches = db.punches.filter(p => p.empId !== id);
+    db.advances = db.advances.filter(a => a.empId !== id);
+    db.adjusts = db.adjusts.filter(a => a.empId !== id);
+    db.leaves = db.leaves.filter(a => a.empId !== id);
+    db.contracts = db.contracts.filter(a => a.empId !== id);
+    db.docs = db.docs.filter(a => a.empId !== id);
+    save(); closeModal(); route(); toast('تم الحذف');
+  });
+}
+
+/* ---------- الأقسام والوظائف ---------- */
+function view_org() {
+  const cards = db.departments.map(d => {
+    const emps = empsOfDept(d.id).filter(e => e.active);
+    const titles = db.titles.filter(t => t.deptId === d.id);
+    const mgr = empById(d.managerId);
+    return '<div class="card card-pad">'
+      + '<div class="row-between"><div><div class="bold">' + esc(d.name) + '</div><div class="small muted">' + emps.length + ' موظف · ' + titles.length + ' وظيفة</div></div>'
+      + '<div class="row" style="gap:6px"><button class="icon-btn" data-action="deptEdit" data-id="' + d.id + '">' + svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 16) + '</button>'
+      + '<button class="icon-btn" data-action="deptDel" data-id="' + d.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 16) + '</button></div></div>'
+      + '<div class="tiny muted" style="margin-top:8px">المدير: <b>' + (mgr ? esc(mgr.name) : 'مش محدد') + '</b></div>'
+      + (titles.length ? '<div class="row" style="gap:6px;margin-top:9px">' + titles.map(t => '<span class="badge">' + esc(t.name) + '</span>').join('') + '</div>' : '<div class="tiny muted" style="margin-top:9px">مفيش وظايف متسجلة</div>')
+      + (emps.length ? '<div class="row" style="gap:6px;margin-top:9px">' + emps.slice(0, 6).map(e => '<span class="badge badge-ok">' + esc(e.name) + '</span>').join('') + '</div>' : '')
+      + '</div>';
+  }).join('');
+  const noDept = db.employees.filter(e => e.active && !deptById(e.deptId));
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + db.departments.length + ' قسم · ' + db.titles.length + ' وظيفة</h2><p>هيكل الشركة: كل قسم له مدير ووظايف، وكل موظف تحت وظيفة وقسم.</p></div>'
+    + '<div class="row"><button class="btn" data-action="titleNew">وظيفة جديدة</button><button class="btn btn-primary" data-action="deptNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' قسم جديد</button></div></div>'
+    + '<div class="grid-2">' + (cards || '<div class="card"><div class="empty">مفيش أقسام</div></div>') + '</div>'
+    + (noDept.length ? '<div class="card card-pad" style="margin-top:14px"><div class="section-title">موظفين بدون قسم</div><div class="row">' + noDept.map(e => '<span class="badge badge-warn">' + esc(e.name) + '</span>').join('') + '</div></div>' : '');
+}
+function deptForm(id) {
+  const d = id ? deptById(id) : null;
+  const mgrOpts = db.employees.map(x => '<option value="' + x.id + '"' + (d && d.managerId === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('');
+  openModal({
+    title: d ? 'تعديل قسم ' + d.name : 'قسم جديد',
+    body: '<label class="field"><span>اسم القسم</span><input class="input" id="dName" value="' + esc(d ? d.name : '') + '" placeholder="المبيعات"></label>'
+      + '<label class="field"><span>مدير القسم</span><select class="input" id="dMgr"><option value="">مش محدد</option>' + mgrOpts + '</select></label>',
+    foot: '<button class="btn btn-primary" data-action="deptSave" data-id="' + (d ? d.id : '') + '">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function deptSave(id) {
+  const name = $('#dName').value.trim();
+  if (!name) { toast('اكتب اسم القسم', true); return; }
+  if (id) Object.assign(deptById(id), { name, managerId: $('#dMgr').value || '' });
+  else db.departments.push({ id: uid('dep'), name, managerId: $('#dMgr').value || '' });
+  save(); closeModal(); route(); toast('تم الحفظ');
+}
+function deptDel(id) {
+  const d = deptById(id); if (!d) return;
+  const n = empsOfDept(id).length;
+  confirmBox('حذف قسم ' + d.name, n ? (n + ' موظف في القسم ده هيرجعوا «بدون قسم».') : 'مفيش موظفين في القسم.', 'احذف', () => {
+    db.departments = db.departments.filter(x => x.id !== id);
+    db.titles = db.titles.filter(t => t.deptId !== id);
+    db.employees.forEach(e => { if (e.deptId === id) { e.deptId = ''; e.titleId = ''; } });
+    save(); closeModal(); route(); toast('تم الحذف');
+  });
+}
+function titleForm() {
+  const depOpts = db.departments.map(d => '<option value="' + d.id + '">' + esc(d.name) + '</option>').join('');
+  openModal({
+    title: 'وظيفة جديدة',
+    body: '<label class="field"><span>اسم الوظيفة</span><input class="input" id="tName" placeholder="محاسب"></label>'
+      + '<label class="field"><span>القسم</span><select class="input" id="tDept">' + depOpts + '</select></label>'
+      + (db.titles.length ? '<div class="sep"></div><div class="section-title">الوظايف الحالية</div><div class="row" style="gap:6px">' + db.titles.map(t => '<span class="badge">' + esc(t.name) + ' <button class="icon-btn" style="width:22px;height:22px;min-height:22px" data-action="titleDel" data-id="' + t.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 12) + '</button></span>').join('') + '</div>' : ''),
+    foot: '<button class="btn btn-primary" data-action="titleSave">حفظ</button><button class="btn" data-close="1">إغلاق</button>'
+  });
+}
+function titleSave() {
+  const name = $('#tName').value.trim();
+  if (!name) { toast('اكتب اسم الوظيفة', true); return; }
+  db.titles.push({ id: uid('ttl'), name, deptId: $('#tDept').value || '' });
+  save(); closeModal(); route(); toast('تمت الإضافة');
+}
+function titleDel(id) {
+  db.titles = db.titles.filter(t => t.id !== id);
+  db.employees.forEach(e => { if (e.titleId === id) e.titleId = ''; });
+  save(); closeModal(); route(); toast('تم الحذف');
+}
+
+/* ---------- الورديات ---------- */
+function view_shifts() {
+  const t = todayISO(), dow = parseISO(t).getDay();
+  const shiftCards = db.shifts.map(s => {
+    const emps = db.employees.filter(e => e.active && e.shiftId === s.id);
+    const onToday = emps.filter(e => (s.days || []).includes(dow));
+    return '<div class="card card-pad"><div class="row-between"><div><div class="bold">' + esc(s.name) + '</div><div class="small muted mono">' + s.start + ' → ' + s.end + ' · سماح ' + (s.grace || 0) + ' د</div></div>'
+      + '<div class="row" style="gap:6px"><span class="badge badge-ok">' + onToday.length + ' النهاردة</span><button class="icon-btn" data-action="shiftEdit" data-id="' + s.id + '">' + svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 16) + '</button></div></div>'
+      + '<div class="tiny muted" style="margin-top:8px">أيام العمل: ' + (s.days || []).slice().sort().map(d => DAYS_SHORT[d]).join(' · ') + '</div>'
+      + '<div class="row" style="gap:6px;margin-top:9px">' + (onToday.length ? onToday.map(e => '<span class="badge">' + esc(e.name) + '</span>').join('') : '<span class="tiny muted">محدش متعيّن</span>') + '</div></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + db.shifts.length + ' وردية</h2><p>حدد بداية ونهاية كل وردية والسماح، ووزّع الموظفين عليها.</p></div>'
+    + '<div class="row"><button class="btn" data-action="assignAll">توزيع الموظفين</button><button class="btn btn-primary" data-action="shiftNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' وردية جديدة</button></div></div>'
+    + '<div class="grid-2" style="margin-bottom:14px">' + (shiftCards || '<div class="card"><div class="empty">مفيش ورديات</div></div>') + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">' + svg('<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/>', 18) + ' نازلين النهاردة — ' + DAYS_AR[dow] + ' ' + parseISO(t).getDate() + ' ' + MONTHS_AR[parseISO(t).getMonth()] + '</div></div>'
+    + '<div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>القسم</th><th>الوردية</th><th>الميعاد</th><th>الحضور</th><th>الحالة</th></tr></thead><tbody>'
+    + db.employees.filter(e => e.active).map(e => {
+      const sh = shiftOf(e), r = dayRecord(e, t);
+      const st = r.status === 'present' ? '<span class="badge badge-ok">حاضر</span>'
+        : r.status === 'absent' ? '<span class="badge badge-danger">غايب</span>'
+        : r.status === 'leave' || r.status === 'unpaid' ? '<span class="badge badge-info">إجازة</span>'
+        : r.status === 'holiday' ? '<span class="badge badge-info">عيد</span>' : '<span class="badge">راحة</span>';
+      return '<tr><td class="small bold">' + esc(e.name) + '</td><td class="small">' + esc(deptName(e.deptId)) + '</td><td class="small">' + esc(sh.name) + '</td><td class="small mono">' + sh.start + ' - ' + sh.end + '</td><td class="small mono">' + (r.inMin != null ? hm(r.inMin) : '—') + (r.outMin != null ? ' → ' + outLabel(r.outMin) : '') + '</td><td>' + st + '</td></tr>';
+    }).join('') + '</tbody></table></div></div>';
+}
+function shiftForm(id) {
+  const s = id ? db.shifts.find(x => x.id === id) : null;
+  const days = s ? (s.days || []) : db.settings.workDays;
+  openModal({
+    title: s ? 'تعديل وردية ' + s.name : 'وردية جديدة',
+    body: '<div class="form-grid">'
+      + '<label class="field full"><span>اسم الوردية</span><input class="input" id="sName" value="' + esc(s ? s.name : '') + '" placeholder="صباحي"></label>'
+      + '<label class="field"><span>البداية</span><input class="input" type="time" id="sStart" value="' + (s ? s.start : '09:00') + '"></label>'
+      + '<label class="field"><span>النهاية</span><input class="input" type="time" id="sEnd" value="' + (s ? s.end : '17:00') + '"></label>'
+      + '<label class="field"><span>سماح التأخير (دقيقة)</span><input class="input" id="sGrace" inputmode="numeric" value="' + (s ? s.grace : 10) + '"></label>'
+      + '<div class="field"><span style="display:block;font-size:12.5px;font-weight:600;color:var(--text-3);margin-bottom:5px">أيام العمل</span><div class="row" style="gap:6px">'
+      + DAYS_AR.map((d, i) => '<label class="badge" style="cursor:pointer;padding:6px 9px;gap:5px"><input type="checkbox" data-day="' + i + '"' + (days.includes(i) ? ' checked' : '') + '> ' + DAYS_SHORT[i] + '</label>').join('') + '</div></div>'
+      + '</div>',
+    foot: (s ? '<button class="btn btn-danger" data-action="shiftDel" data-id="' + s.id + '">حذف</button>' : '')
+      + '<button class="btn btn-primary" data-action="shiftSave" data-id="' + (s ? s.id : '') + '">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function shiftSave(id) {
+  const name = $('#sName').value.trim();
+  if (!name) { toast('اكتب اسم الوردية', true); return; }
+  const days = $$('[data-day]').filter(c => c.checked).map(c => Number(c.dataset.day));
+  if (!days.length) { toast('اختار يوم عمل واحد على الأقل', true); return; }
+  const obj = { name, start: $('#sStart').value || '09:00', end: $('#sEnd').value || '17:00', grace: Number($('#sGrace').value) || 0, days };
+  if (id) Object.assign(db.shifts.find(s => s.id === id), obj); else db.shifts.push(Object.assign({ id: uid('sh') }, obj));
+  save(); closeModal(); route(); toast('تم حفظ الوردية');
+}
+function shiftDel(id) {
+  const s = db.shifts.find(x => x.id === id); if (!s) return;
+  const used = db.employees.filter(e => e.shiftId === id).length;
+  confirmBox('حذف وردية ' + s.name, used ? ('في ' + used + ' موظف على الوردية دي، هيرجعوا للوردية الافتراضية.') : 'مفيش موظفين عليها.', 'احذف', () => {
+    db.shifts = db.shifts.filter(x => x.id !== id);
+    db.employees.forEach(e => { if (e.shiftId === id) e.shiftId = ''; });
+    save(); closeModal(); route(); toast('تم الحذف');
+  });
+}
+function assignAll() {
+  openModal({
+    title: 'توزيع الموظفين على الورديات',
+    body: db.employees.filter(e => e.active).map(e =>
+      '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div class="small bold">' + esc(e.name) + '</div>'
+      + '<select class="input input-sm" style="max-width:190px" data-assign="' + e.id + '"><option value="">افتراضي</option>'
+      + db.shifts.map(s => '<option value="' + s.id + '"' + (e.shiftId === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div>').join(''),
+    foot: '<button class="btn btn-primary" data-action="assignSave">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function assignSave() {
+  $$('[data-assign]').forEach(sel => { const e = empById(sel.dataset.assign); if (e) e.shiftId = sel.value; });
+  save(); closeModal(); route(); toast('تم التوزيع');
+}
+
+/* ---------- التايم شيت ---------- */
+let tsState = { empId: null, mk: monthKey(todayISO()) };
+function statusBadge(r) {
+  if (r.status === 'present') return '<span class="badge badge-ok">حاضر</span>';
+  if (r.status === 'absent') return '<span class="badge badge-danger">غايب</span>';
+  if (r.status === 'leave') return '<span class="badge badge-info">إجازة ' + (LEAVE_TYPES[r.leave] || '') + '</span>';
+  if (r.status === 'unpaid') return '<span class="badge badge-warn">بدون أجر</span>';
+  if (r.status === 'holiday') return '<span class="badge badge-info">عيد</span>';
+  if (r.status === 'waiting') return '<span class="badge badge-warn">لسه ما بصمش</span>';
+  return '<span class="badge">راحة</span>';
+}
+function view_timesheet() {
+  const act = db.employees.filter(e => e.active);
+  if (!act.length) return '<div class="card"><div class="empty">ضيف موظفين الأول</div></div>';
+  if (!tsState.empId || !empById(tsState.empId)) tsState.empId = act[0].id;
+  const e = empById(tsState.empId);
+  const st = monthStats(e, tsState.mk);
+  const line = payLine(e, tsState.mk);
+  const recs = monthRecords(e, tsState.mk).slice().reverse();
+  const chips = act.map(x => '<button class="pick-chip' + (x.id === tsState.empId ? ' active' : '') + '" data-action="tsPick" data-id="' + x.id + '">' + esc(x.name) + '</button>').join('');
+  const rows = recs.map(r => {
+    const cls = r.status === 'absent' ? 'absent' : (r.status === 'off' ? 'off' : (r.status === 'leave' || r.status === 'holiday' ? 'holiday' : ''));
+    return '<div class="day-row ' + cls + '">'
+      + '<div class="d-date">' + DAYS_SHORT[r.dow] + ' ' + Number(r.date.slice(-2)) + (r.manual ? '<div class="tiny muted">تعديل يدوي</div>' : '') + '</div>'
+      + '<div class="d-times mono">' + (r.inMin != null ? hm(r.inMin) : '—') + ' → ' + (r.outMin != null ? outLabel(r.outMin) : '—')
+      + (r.lateMin ? ' · <span style="color:var(--warn)">+ ' + r.lateMin + 'د تأخير</span>' : '') + (r.otMin ? ' · <span style="color:var(--accent-text)">' + r.otMin + 'د إضافي</span>' : '') + '</div>'
+      + '<div class="d-hours">' + (r.workedMin ? fmtDur(r.workedMin) : '—') + '</div>'
+      + statusBadge(r)
+      + '<button class="icon-btn" data-action="dayEdit" data-date="' + r.date + '">' + svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 15) + '</button>'
+      + '</div>';
+  }).join('');
+  const c = contractOf(e.id);
+  return ''
+    + '<div class="ts-head"><div class="month-nav"><button class="icon-btn" data-action="tsMonth" data-d="-1">›</button><div class="m-label">' + monthLabel(tsState.mk) + '</div><button class="icon-btn" data-action="tsMonth" data-d="1">‹</button></div>'
+    + '<div class="row"><button class="btn btn-sm" data-action="tsToday">الشهر الحالي</button><button class="btn btn-sm" data-action="tsExport">تصدير CSV</button></div></div>'
+    + '<div class="person-pick">' + chips + '</div>'
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '<div class="kpi accent"><div class="k-label">صافي ' + esc(e.name) + ' الشهر ده</div><div class="k-value">' + money(line.net) + '</div><div class="k-note">من ' + st.present + ' يوم حضور</div></div>'
+    + '<div class="kpi"><div class="k-label">ساعات العمل</div><div class="k-value">' + num(st.hours, 1) + '</div><div class="k-note">' + fmtDur(st.workedMin) + ' ساعة:دقيقة</div></div>'
+    + '<div class="kpi"><div class="k-label">إجازات وأعياد</div><div class="k-value">' + (st.leave + st.holiday) + '</div><div class="k-note">' + st.unpaid + ' يوم بدون أجر</div></div>'
+    + '<div class="kpi"><div class="k-label">تأخير / إضافي</div><div class="k-value">' + st.lateMin + ' / ' + num(st.otMin / 60, 1) + '</div><div class="k-note">دقيقة تأخير · ساعة إضافي</div></div>'
+    + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:0"><div class="section-title">' + esc(e.name) + ' · ' + esc(e.job || '') + ' · ' + esc(deptName(e.deptId)) + ' · ' + wageLabel(e.wageType) + ' ' + money(e.wage) + '</div></div>'
+    + '<div>' + (rows || '<div class="empty">مفيش أيام في الشهر ده</div>') + '</div></div>'
+    + '<div class="row" style="margin-top:12px"><button class="btn" data-action="empEdit" data-id="' + e.id + '">تعديل بيانات الموظف</button>'
+    + '<button class="btn" data-action="leaveNew" data-id="' + e.id + '">طلب إجازة</button>'
+    + '<button class="btn" data-action="tsAddDay">إضافة يوم يدوي</button></div>';
+}
+function dayEdit(empId, date) {
+  const e = empById(empId), r = dayRecord(e, date);
+  openModal({
+    title: esc(e.name) + ' · ' + dateAr(date),
+    body: '<div class="form-grid">'
+      + '<label class="field full"><span>الحالة</span><select class="input" id="dStatus">'
+      + [['present', 'حاضر'], ['absent', 'غايب'], ['leave', 'إجازة'], ['unpaid', 'بدون أجر'], ['off', 'راحة']].map(o => '<option value="' + o[0] + '"' + (r.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')
+      + '</select></label>'
+      + '<label class="field"><span>الحضور</span><input class="input" type="time" id="dIn" value="' + (r.inMin != null ? hm(r.inMin) : '') + '"></label>'
+      + '<label class="field"><span>الانصراف</span><input class="input" type="time" id="dOut" value="' + (r.outMin != null ? hm(r.outMin % 1440) : '') + '"></label>'
+      + '<label class="field"><span>دقايق إضافي (لو مش محسوبة من الوقت)</span><input class="input" id="dOt" inputmode="numeric" value="' + (r.otMin || '') + '"></label>'
+      + '<label class="field"><span>ملاحظة</span><input class="input" id="dNote" value="' + esc(r.note) + '" placeholder="سبب التعديل"></label>'
+      + '</div><div class="tiny muted">التعديل اليدوي بيغلب البصمة والإجازة في اليوم ده، وبيتحسب في المرتب.</div>',
+    foot: '<button class="btn btn-primary" data-action="daySave" data-id="' + e.id + '" data-date="' + date + '">حفظ التعديل</button>'
+      + '<button class="btn btn-danger" data-action="dayReset" data-id="' + e.id + '" data-date="' + date + '">رجّع للبصمة</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function daySave(empId, date) {
+  const ov = { status: $('#dStatus').value, note: $('#dNote').value.trim() };
+  const i = $('#dIn').value, o = $('#dOut').value, ot = $('#dOt').value;
+  if (i) ov.in = i; if (o) ov.out = o; if (ot !== '') ov.otMin = Number(ot) || 0;
+  db.overrides[empId + '|' + date] = ov;
+  save(); closeModal(); route(); toast('تم تعديل اليوم');
+}
+function dayReset(empId, date) {
+  delete db.overrides[empId + '|' + date];
+  save(); closeModal(); route(); toast('رجع للبصمة الأصلية');
+}
+function tsAddDay() {
+  const d = prompt('تاريخ اليوم (سنة-شهر-يوم)', todayISO());
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+  dayEdit(tsState.empId, d);
+}
+
+/* ---------- السلف والخصومات ---------- */
+function view_money() {
+  const act = db.employees.filter(e => e.active);
+  const rows = act.map(e => {
+    const bal = advanceBalance(e.id), total = advancesAll(e.id).reduce((s, a) => s + (Number(a.amount) || 0), 0);
+    return '<tr><td class="small bold">' + esc(e.name) + '</td><td class="num">' + money(total) + '</td><td class="num">' + money(total - bal) + '</td><td class="num"><b style="color:' + (bal > 0 ? 'var(--warn)' : 'var(--muted)') + '">' + money(bal) + '</b></td>'
+      + '<td><div class="row" style="gap:6px"><button class="btn btn-sm" data-action="advNew" data-id="' + e.id + '">سلفة</button><button class="btn btn-sm" data-action="adjNew" data-id="' + e.id + '">مكافأة/خصم</button></div></td></tr>';
+  }).join('');
+  const all = db.advances.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12).map(a => {
+    const e = empById(a.empId);
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(e ? e.name : '—') + '</div><div class="tiny muted">' + a.date + (a.note ? ' · ' + esc(a.note) : '') + '</div></div>'
+      + '<div class="row" style="gap:6px"><span class="bold mono small" style="color:var(--warn)">' + money(a.amount) + '</span><button class="icon-btn" data-action="advDel" data-id="' + a.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 14) + '</button></div></div>';
+  }).join('');
+  const adjs = db.adjusts.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).map(a => {
+    const e = empById(a.empId);
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(e ? e.name : '—') + '</div><div class="tiny muted">' + a.date + (a.note ? ' · ' + esc(a.note) : '') + '</div></div>'
+      + '<div class="row" style="gap:6px"><span class="badge ' + (a.type === 'bonus' ? 'badge-ok' : 'badge-danger') + '">' + (a.type === 'bonus' ? 'مكافأة' : 'خصم') + ' ' + money(a.amount) + '</span>'
+      + '<button class="icon-btn" data-action="adjDel" data-id="' + a.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 14) + '</button></div></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">سلف ومكافآت وخصومات</h2><p>السلفة بتتخصم من مرتب الشهر، والرصيد بيتحدّث لوحده.</p></div>'
+    + '<div class="row"><button class="btn btn-primary" data-action="advNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' سلفة جديدة</button></div></div>'
+    + '<div class="card" style="margin-bottom:14px"><div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>إجمالي السلف</th><th>اتخصم</th><th>الباقي</th><th></th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="5"><div class="empty">مفيش موظفين</div></td></tr>') + '</tbody></table></div></div>'
+    + '<div class="grid-2">'
+    + '<div class="card card-pad"><div class="section-title">آخر السلف</div>' + (all || '<div class="empty">مفيش سلف</div>') + '</div>'
+    + '<div class="card card-pad"><div class="section-title">مكافآت وخصومات</div>' + (adjs || '<div class="empty">مفيش حاجة</div>') + '</div>'
+    + '</div>';
+}
+function advForm(empId) {
+  const opts = db.employees.filter(e => e.active).map(e => '<option value="' + e.id + '"' + (e.id === empId ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('');
+  openModal({
+    title: 'سلفة جديدة',
+    body: '<div class="form-grid"><label class="field full"><span>الموظف</span><select class="input" id="aEmp">' + opts + '</select></label>'
+      + '<label class="field"><span>المبلغ (' + esc(db.settings.currency) + ')</span><input class="input" id="aAmount" inputmode="decimal" placeholder="500"></label>'
+      + '<label class="field"><span>التاريخ</span><input class="input" type="date" id="aDate" value="' + todayISO() + '"></label>'
+      + '<label class="field full"><span>ملاحظة</span><input class="input" id="aNote" placeholder="سلفة شخصية"></label></div>',
+    foot: '<button class="btn btn-primary" data-action="advSave">حفظ السلفة</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function advSave() {
+  const empId = $('#aEmp').value, amount = Number($('#aAmount').value) || 0;
+  if (!empId || amount <= 0) { toast('اختار الموظف واكتب المبلغ', true); return; }
+  db.advances.push({ id: uid('adv'), empId, date: $('#aDate').value || todayISO(), amount, note: $('#aNote').value.trim() });
+  save(); closeModal(); route(); toast('تم تسجيل السلفة');
+}
+function adjForm(empId) {
+  const opts = db.employees.filter(e => e.active).map(e => '<option value="' + e.id + '"' + (e.id === empId ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('');
+  openModal({
+    title: 'مكافأة أو خصم',
+    body: '<div class="form-grid"><label class="field full"><span>الموظف</span><select class="input" id="jEmp">' + opts + '</select></label>'
+      + '<label class="field"><span>النوع</span><select class="input" id="jType"><option value="bonus">مكافأة (+)</option><option value="deduct">خصم (−)</option></select></label>'
+      + '<label class="field"><span>المبلغ</span><input class="input" id="jAmount" inputmode="decimal" placeholder="250"></label>'
+      + '<label class="field"><span>التاريخ</span><input class="input" type="date" id="jDate" value="' + todayISO() + '"></label>'
+      + '<label class="field full"><span>السبب</span><input class="input" id="jNote" placeholder="مكافأة تحقيق هدف / خصم"></label></div>',
+    foot: '<button class="btn btn-primary" data-action="adjSave">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function adjSave() {
+  const empId = $('#jEmp').value, amount = Number($('#jAmount').value) || 0;
+  if (!empId || amount <= 0) { toast('اختار الموظف واكتب المبلغ', true); return; }
+  db.adjusts.push({ id: uid('adj'), empId, type: $('#jType').value, amount, date: $('#jDate').value || todayISO(), note: $('#jNote').value.trim() });
+  save(); closeModal(); route(); toast('تم الحفظ');
+}
+
+/* ---------- الإجازات والأعياد ---------- */
+function leaveDaysCount(emp, from, to) {
+  const sh = shiftOf(emp);
+  let n = 0;
+  eachDay(from, to).forEach(d => {
+    const dow = parseISO(d).getDay();
+    if ((sh.days || db.settings.workDays).includes(dow) && !holidayOn(d)) n++;
+  });
+  return Math.max(1, n);
+}
+function leaveStatusBadge(s) {
+  if (s === 'approved') return '<span class="badge badge-ok">موافق عليها</span>';
+  if (s === 'rejected') return '<span class="badge badge-danger">مرفوضة</span>';
+  return '<span class="badge badge-warn">مستنية قرار</span>';
+}
+function view_leaves() {
+  const yr = new Date().getFullYear();
+  const pend = pendingLeaves();
+  const act = db.employees.filter(e => e.active);
+  const pendCards = pend.map(l => {
+    const e = empById(l.empId);
+    return '<div class="card card-pad" style="padding:13px"><div class="row-between"><div class="row" style="gap:10px"><div class="avatar">' + esc((e ? e.name : '?').trim().charAt(0)) + '</div>'
+      + '<div><div class="bold small">' + esc(e ? e.name : '—') + '</div><div class="tiny muted">' + esc(e ? (e.job + ' · ' + deptName(e.deptId)) : '') + '</div></div></div>'
+      + '<span class="badge badge-warn">' + LEAVE_TYPES[l.type] + ' · ' + l.days + ' يوم</span></div>'
+      + '<div class="small muted" style="margin-top:8px">من ' + dateAr(l.from) + ' إلى ' + dateAr(l.to) + (l.note ? ' · ' + esc(l.note) : '') + '</div>'
+      + '<div class="row" style="gap:8px;margin-top:10px"><button class="btn btn-sm btn-primary" data-action="leaveApprove" data-id="' + l.id + '">موافقة</button>'
+      + '<button class="btn btn-sm btn-danger" data-action="leaveReject" data-id="' + l.id + '">رفض</button></div></div>';
+  }).join('');
+  const balRows = act.map(e => {
+    const ann = leaveEntitlement(e, 'annual'), annUsed = leaveUsed(e.id, 'annual', yr), sick = leaveEntitlement(e, 'sick'), sickUsed = leaveUsed(e.id, 'sick', yr);
+    const unpaid = leaveUsed(e.id, 'unpaid', yr);
+    return '<tr><td class="small bold" style="min-width:110px">' + esc(e.name) + '<div class="tiny muted">' + esc(deptName(e.deptId)) + '</div></td>'
+      + '<td class="num">' + ann + '</td><td class="num">' + annUsed + '</td><td class="num"><b style="color:' + ((ann - annUsed) > 0 ? 'var(--accent-text)' : 'var(--danger)') + '">' + (ann - annUsed) + '</b></td>'
+      + '<td class="num">' + sickUsed + '/' + sick + '</td><td class="num">' + unpaid + '</td>'
+      + '<td><button class="btn btn-sm" data-action="leaveNew" data-id="' + e.id + '">طلب</button></td></tr>';
+  }).join('');
+  const allLeaves = db.leaves.slice().sort((a, b) => b.from.localeCompare(a.from)).slice(0, 14).map(l => {
+    const e = empById(l.empId);
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(e ? e.name : '—') + ' · ' + LEAVE_TYPES[l.type] + '</div>'
+      + '<div class="tiny muted">' + l.from + ' → ' + l.to + ' · ' + l.days + ' يوم' + (l.note ? ' · ' + esc(l.note) : '') + '</div></div>'
+      + '<div class="row" style="gap:6px">' + leaveStatusBadge(l.status) + '<button class="icon-btn" data-action="leaveDel" data-id="' + l.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 14) + '</button></div></div>';
+  }).join('');
+  const hol = db.holidays.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = hol.filter(h => h.date >= todayISO());
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + pend.length + ' طلب مستني قرارك</h2><p>الإجازات بتروح على رصيد الموظف، والأعياد بتتحسب مدفوعة ومش بتتحسب غياب.</p></div>'
+    + '<div class="row"><button class="btn" data-action="holidayNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' عيد رسمي</button>'
+    + '<button class="btn btn-primary" data-action="leaveNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' طلب إجازة</button></div></div>'
+    + (pend.length ? '<div class="grid-2" style="margin-bottom:14px">' + pendCards + '</div>' : '')
+    + '<div class="card" style="margin-bottom:14px"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">أرصدة ' + yr + '</div></div>'
+    + '<div class="scroll-x"><table class="tbl" style="min-width:560px"><thead><tr><th>الموظف</th><th>سنوي</th><th>استخدم</th><th>الباقي</th><th>مرضي</th><th>بدون أجر</th><th></th></tr></thead><tbody>'
+    + (balRows || '<tr><td colspan="7"><div class="empty">مفيش موظفين</div></td></tr>') + '</tbody></table></div></div>'
+    + '<div class="grid-2">'
+    + '<div class="card card-pad"><div class="section-title">آخر الطلبات</div>' + (allLeaves || '<div class="empty">مفيش طلبات</div>') + '</div>'
+    + '<div class="card card-pad"><div class="section-title">الأعياد الرسمية (' + upcoming.length + ' جاي)</div>'
+    + (hol.length ? hol.map(h => '<div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--line-2)"><div class="small"><b>' + esc(h.name) + '</b><div class="tiny muted">' + dateAr(h.date) + ' ' + h.date.slice(0, 4) + '</div></div>'
+      + '<div class="row" style="gap:6px">' + (h.date >= todayISO() ? '<span class="badge badge-ok">جاي</span>' : '<span class="badge">عدّى</span>')
+      + '<button class="icon-btn" data-action="holidayDel" data-id="' + h.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 14) + '</button></div></div>').join('') : '<div class="empty">مفيش أعياد مسجلة</div>')
+    + '</div></div>';
+}
+function leaveForm(empId) {
+  const opts = db.employees.filter(e => e.active).map(e => '<option value="' + e.id + '"' + (e.id === empId ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('');
+  openModal({
+    title: 'طلب إجازة',
+    body: '<div class="form-grid"><label class="field full"><span>الموظف</span><select class="input" id="lEmp">' + opts + '</select></label>'
+      + '<label class="field"><span>النوع</span><select class="input" id="lType">'
+      + Object.keys(LEAVE_TYPES).map(k => '<option value="' + k + '">' + LEAVE_TYPES[k] + '</option>').join('') + '</select></label>'
+      + '<label class="field"><span>من</span><input class="input" type="date" id="lFrom" value="' + todayISO() + '"></label>'
+      + '<label class="field"><span>إلى</span><input class="input" type="date" id="lTo" value="' + todayISO() + '"></label>'
+      + '<label class="field"><span>ملاحظة</span><input class="input" id="lNote" placeholder="سبب الإجازة"></label>'
+      + '</div><div class="tiny muted">عدد الأيام بيتحسب من أيام العمل، والأعياد مش بتتخصم من الرصيد.</div>',
+    foot: '<button class="btn btn-primary" data-action="leaveSave">حفظ الطلب</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function leaveSave() {
+  const empId = $('#lEmp').value, from = $('#lFrom').value, to = $('#lTo').value || from;
+  if (!empId || !from) { toast('اختار الموظف والتاريخ', true); return; }
+  if (to < from) { toast('تاريخ النهاية قبل البداية', true); return; }
+  const e = empById(empId);
+  const days = leaveDaysCount(e, from, to);
+  const type = $('#lType').value;
+  if (type === 'annual') {
+    const bal = leaveBalance(e, 'annual', Number(from.slice(0, 4)));
+    if (days > bal) toast('تحذير: الطلب أكبر من الرصيد الباقي (' + bal + ' يوم)', true);
+  }
+  db.leaves.push({ id: uid('lv'), empId, type, from, to, days, note: $('#lNote').value.trim(), status: 'pending', createdAt: Date.now() });
+  save(); closeModal(); route(); toast('تم تسجيل الطلب — مستني الموافقة');
+}
+function leaveApprove(id) {
+  const l = db.leaves.find(x => x.id === id); if (!l) return;
+  l.status = 'approved'; l.decidedAt = Date.now(); save(); route();
+  toast('تمت الموافقة على ' + l.days + ' يوم');
+}
+function leaveReject(id) {
+  const l = db.leaves.find(x => x.id === id); if (!l) return;
+  l.status = 'rejected'; l.decidedAt = Date.now(); save(); route();
+  toast('تم رفض الطلب');
+}
+function leaveDel(id) {
+  confirmBox('حذف الطلب', 'هيتشال الطلب نهائي، ولو كان موافق عليه هيرجع اليوم حضور عادي.', 'احذف', () => {
+    db.leaves = db.leaves.filter(x => x.id !== id); save(); closeModal(); route(); toast('تم الحذف');
+  });
+}
+function holidayForm() {
+  openModal({
+    title: 'عيد رسمي',
+    body: '<label class="field"><span>اسم العيد</span><input class="input" id="hName" placeholder="عيد الميلاد المجيد"></label>'
+      + '<label class="field"><span>التاريخ</span><input class="input" type="date" id="hDate" value="' + todayISO() + '"></label>',
+    foot: '<button class="btn btn-primary" data-action="holidaySave">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function holidaySave() {
+  const name = $('#hName').value.trim(), date = $('#hDate').value;
+  if (!name || !date) { toast('اكتب الاسم والتاريخ', true); return; }
+  db.holidays.push({ id: uid('h'), name, date });
+  save(); closeModal(); route(); toast('تمت الإضافة');
+}
+
+/* ---------- العقود والمستندات ---------- */
+function view_contracts() {
+  const t = todayISO();
+  const rows = db.employees.filter(e => e.active).map(e => {
+    const c = contractOf(e.id), dl = contractDaysLeft(c);
+    return '<tr><td class="small bold" style="min-width:110px">' + esc(e.name) + '<div class="tiny muted">' + esc(deptName(e.deptId)) + '</div></td>'
+      + '<td class="small mono">' + (c ? c.start : '—') + '</td>'
+      + '<td class="small mono">' + (c && c.end ? c.end : '—') + '</td>'
+      + '<td>' + (c ? (c.end ? (dl < 0 ? '<span class="badge badge-danger">منتهي من ' + Math.abs(dl) + ' يوم</span>' : dl <= (db.settings.contractWarnDays || 60) ? '<span class="badge badge-warn">باقي ' + dl + ' يوم</span>' : '<span class="badge badge-ok">ساري</span>') : '<span class="badge badge-ok">مفتوح</span>') : '<span class="badge">بدون عقد</span>') + '</td>'
+      + '<td><button class="btn btn-sm" data-action="contractEdit" data-id="' + e.id + '">' + (c ? 'تعديل' : 'إضافة') + '</button></td></tr>';
+  }).join('');
+  const docs = db.docs.slice().sort((a, b) => (a.expiry || '').localeCompare(b.expiry || '')).map(d => {
+    const e = empById(d.empId), dl = d.expiry ? daysBetween(t, d.expiry) : null;
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(d.title) + '</div>'
+      + '<div class="tiny muted">' + esc(e ? e.name : '—') + ' · ينتهي ' + (d.expiry || '—') + (d.note ? ' · ' + esc(d.note) : '') + '</div></div>'
+      + '<div class="row" style="gap:6px">' + (dl == null ? '<span class="badge">بدون تاريخ</span>' : dl < 0 ? '<span class="badge badge-danger">منتهي</span>' : dl <= (db.settings.docWarnDays || 30) ? '<span class="badge badge-warn">باقي ' + dl + ' يوم</span>' : '<span class="badge badge-ok">سليم</span>')
+      + '<button class="icon-btn" data-action="docDel" data-id="' + d.id + '">' + svg('<path d="M18 6 6 18M6 6l12 12"/>', 14) + '</button></div></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">العقود والمستندات</h2><p>تنبيه قبل انتهاء العقد أو المستند بـ' + (db.settings.contractWarnDays || 60) + ' يوم للعقود و' + (db.settings.docWarnDays || 30) + ' يوم للمستندات.</p></div>'
+    + '<div class="row"><button class="btn btn-primary" data-action="docNew">' + svg('<path d="M12 5v14M5 12h14"/>', 18) + ' مستند جديد</button></div></div>'
+    + '<div class="card" style="margin-bottom:14px"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">عقود الموظفين</div></div>'
+    + '<div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>من</th><th>إلى</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="5"><div class="empty">مفيش موظفين</div></td></tr>') + '</tbody></table></div></div>'
+    + '<div class="card card-pad"><div class="section-title">مستندات الموظفين</div>' + (docs || '<div class="empty">مفيش مستندات مسجلة</div>') + '</div>';
+}
+function contractForm(empId) {
+  const e = empById(empId); if (!e) return;
+  const c = contractOf(empId);
+  openModal({
+    title: 'عقد ' + e.name,
+    body: '<div class="form-grid"><label class="field"><span>بداية العقد</span><input class="input" type="date" id="cStart" value="' + (c ? c.start : todayISO()) + '"></label>'
+      + '<label class="field"><span>نهاية العقد</span><input class="input" type="date" id="cEnd" value="' + (c && c.end ? c.end : addDays(todayISO(), 365)) + '"></label>'
+      + '<label class="field full"><span>ملاحظة</span><input class="input" id="cNote" value="' + esc(c ? c.note : '') + '" placeholder="عقد سنة قابل للتجديد"></label>'
+      + '</div><div class="tiny muted">سيب النهاية فاضية لو العقد مفتوح.</div>',
+    foot: (c ? '<button class="btn btn-danger" data-action="contractDel" data-id="' + e.id + '">حذف العقد</button>' : '')
+      + '<button class="btn btn-primary" data-action="contractSave" data-id="' + e.id + '">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function contractSave(empId) {
+  const start = $('#cStart').value, end = $('#cEnd').value, note = $('#cNote').value.trim();
+  if (!start) { toast('اكتب بداية العقد', true); return; }
+  if (end && end < start) { toast('نهاية العقد قبل بدايته', true); return; }
+  const existing = contractOf(empId);
+  if (existing) { Object.assign(existing, { start, end, note }); }
+  else db.contracts.push({ id: uid('c'), empId, start, end, note });
+  save(); closeModal(); route(); toast('تم حفظ العقد');
+}
+function contractDel(empId) {
+  confirmBox('حذف العقد', 'هيتشال عقد الموظف من السجل.', 'احذف', () => {
+    db.contracts = db.contracts.filter(c => c.empId !== empId); save(); closeModal(); route(); toast('تم الحذف');
+  });
+}
+function docForm() {
+  const opts = db.employees.filter(e => e.active).map(e => '<option value="' + e.id + '">' + esc(e.name) + '</option>').join('');
+  openModal({
+    title: 'مستند جديد',
+    body: '<label class="field"><span>الموظف</span><select class="input" id="dcEmp">' + opts + '</select></label>'
+      + '<label class="field"><span>اسم المستند</span><input class="input" id="dcTitle" placeholder="رخصة قيادة / بطاقة رقم قومي"></label>'
+      + '<label class="field"><span>تاريخ الانتهاء</span><input class="input" type="date" id="dcExp" value="' + addDays(todayISO(), 365) + '"></label>'
+      + '<label class="field"><span>ملاحظة</span><input class="input" id="dcNote" placeholder=""></label>',
+    foot: '<button class="btn btn-primary" data-action="docSave">حفظ</button><button class="btn" data-close="1">إلغاء</button>'
+  });
+}
+function docSave() {
+  const empId = $('#dcEmp').value, title = $('#dcTitle').value.trim(), expiry = $('#dcExp').value;
+  if (!empId || !title) { toast('اختار الموظف واكتب اسم المستند', true); return; }
+  db.docs.push({ id: uid('d'), empId, title, expiry, note: $('#dcNote').value.trim() });
+  save(); closeModal(); route(); toast('تمت الإضافة');
+}
+
+/* ============================================================
+   استيراد بصمة ماكينة الحضور
+   ============================================================ */
+const IMP = { step: 'file', fileName: '', kind: '', rows: [], headerRow: -1, map: { code: -1, date: -1, time: -1, datetime: -1 }, punches: [], days: [], skipped: [], unmatched: [], dup: 0, error: '' };
+
+/* ---------- قراءة الملف ---------- */
+function decodeText(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch (e) {
+    try { return new TextDecoder('windows-1256').decode(buf); }
+    catch (e2) { return new TextDecoder('latin1').decode(buf); }
+  }
+}
+function splitLines(text) {
+  return text.replace(/\r\n?/g, '\n').split('\n').filter(l => l.trim() !== '');
+}
+function detectDelim(line) {
+  const cands = ['\t', ',', ';', '|'];
+  let best = ',', bestN = 0;
+  cands.forEach(d => { const n = line.split(d).length - 1; if (n > bestN) { bestN = n; best = d; } });
+  return bestN ? best : '\t';
+}
+function parseDelimited(text) {
+  const lines = splitLines(text);
+  const delim = detectDelim(lines[0] || '');
+  return lines.map(line => {
+    const out = []; let cur = ''; let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) {
+        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  });
+}
+function parseHtmlTable(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html');
+  const trs = Array.from(doc.querySelectorAll('tr'));
+  return trs.map(tr => Array.from(tr.querySelectorAll('th,td')).map(td => (td.textContent || '').trim()))
+    .filter(r => r.some(c => c !== ''));
+}
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= 0 && i > u8.length - 66000; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('ملف مضغوط مش مقروء');
+  const count = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
+  let p = cdOff; const files = {};
+  for (let k = 0; k < count; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + nlen));
+    const lnlen = dv.getUint16(lho + 26, true), lelen = dv.getUint16(lho + 28, true);
+    const start = lho + 30 + lnlen + lelen;
+    files[name] = { method, data: u8.subarray(start, start + csize) };
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+async function inflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function colIndex(ref) {
+  const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return 0;
+  let n = 0; for (const ch of m[1]) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+async function parseXlsx(buf) {
+  const files = await unzip(buf);
+  const get = async (name) => {
+    const f = files[name]; if (!f) return '';
+    const bytes = f.method === 8 ? await inflateRaw(f.data) : f.data;
+    return new TextDecoder('utf-8').decode(bytes);
+  };
+  const sheetName = Object.keys(files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  if (!sheetName) throw new Error('مفيش شيت في الملف');
+  const sharedXml = await get('xl/sharedStrings.xml');
+  let shared = [];
+  if (sharedXml) {
+    const doc = new DOMParser().parseFromString(sharedXml, 'application/xml');
+    shared = Array.from(doc.querySelectorAll('si')).map(si => Array.from(si.querySelectorAll('t')).map(t => t.textContent).join(''));
+  }
+  const sheetXml = await get(sheetName);
+  const doc = new DOMParser().parseFromString(sheetXml, 'application/xml');
+  const rows = [];
+  Array.from(doc.querySelectorAll('row')).forEach(r => {
+    const cells = [];
+    Array.from(r.querySelectorAll('c')).forEach(c => {
+      const idx = colIndex(c.getAttribute('r'));
+      const t = c.getAttribute('t');
+      let v = '';
+      if (t === 's') { const n = Number((c.querySelector('v') || {}).textContent); v = shared[n] || ''; }
+      else if (t === 'inlineStr') { v = Array.from(c.querySelectorAll('t')).map(x => x.textContent).join(''); }
+      else { const vv = c.querySelector('v'); v = vv ? vv.textContent : ''; }
+      cells[idx] = String(v == null ? '' : v).trim();
+    });
+    const arr = Array.from(cells, x => x == null ? '' : x);
+    if (arr.some(x => x !== '')) rows.push(arr);
+  });
+  return rows;
+}
+async function readImportFile(file) {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 8));
+  const isZip = head[0] === 0x50 && head[1] === 0x4b;
+  const isOle = head[0] === 0xd0 && head[1] === 0xcf && head[2] === 0x11 && head[3] === 0xe0;
+  if (isZip) return { kind: 'xlsx', rows: await parseXlsx(buf) };
+  if (isOle) throw new Error('الملف Excel قديم (xls). افتحه في Excel واحفظه CSV أو xlsx، أو صدّر من الماكينة نص.');
+  const text = decodeText(buf);
+  const trimmed = text.trim();
+  if (trimmed.startsWith('<') && /<table/i.test(text)) return { kind: 'html', rows: parseHtmlTable(text) };
+  if (/\.(csv|txt|dat|tsv|log)$/i.test(file.name) || trimmed.indexOf(',') > -1 || trimmed.indexOf('\t') > -1 || trimmed.indexOf(';') > -1) {
+    return { kind: 'text', rows: parseDelimited(text) };
+  }
+  return { kind: 'text', rows: splitLines(text).map(l => l.split(/\s+/)) };
+}
+
+/* ---------- تحويل التواريخ ---------- */
+function padNum(n) { return String(n).length < 2 ? '0' + n : String(n); }
+function fromExcelSerial(v) {
+  const n = Number(v);
+  if (!isFinite(n) || n < 20000 || n > 80000) return null;
+  const ms = Math.round((n - 25569) * 86400000);
+  const d = new Date(ms);
+  return { date: iso(d), time: pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) };
+}
+function parseDateTime(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  if (/^\d{4,5}(\.\d+)?$/.test(s)) { const x = fromExcelSerial(s); if (x) return x; }
+  if (/^\d{1,5}$/.test(s)) return null;
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) return { date: m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]), time: m[4] != null ? pad2(m[4]) + ':' + pad2(m[5]) : null };
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) {
+    let a = Number(m[1]), b = Number(m[2]);
+    let day = a, mon = b;
+    if (a <= 12 && b > 12) { mon = a; day = b; }
+    let y = Number(m[3]); if (y < 100) y += 2000;
+    return { date: y + '-' + pad2(mon) + '-' + pad2(day), time: m[4] != null ? pad2(m[4]) + ':' + pad2(m[5]) : null };
+  }
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) { const p = s.split(':'); return { date: null, time: pad2(p[0]) + ':' + pad2(p[1]) }; }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) return { date: iso(d), time: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) };
+  return null;
+}
+function parseTimeOnly(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) { const p = s.split(':'); return pad2(p[0]) + ':' + pad2(p[1]); }
+  if (/^\d{3,4}$/.test(s)) { const n = s.padStart(4, '0'); return n.slice(0, 2) + ':' + n.slice(2); }
+  if (/^0?\.\d+$/.test(s)) { const f = Number(s); const mins = Math.round(f * 1440); return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60); }
+  const p = parseDateTime(s);
+  return p && p.time ? p.time : null;
+}
+
+/* ---------- تخمين الأعمدة ---------- */
+function looksLikeCode(v) { const s = String(v || '').trim(); return s !== '' && (/^\d{1,10}$/.test(s) || /^[A-Za-z]{1,4}[-_]?\d{1,6}$/.test(s)); }
+function guessMapping(rows) {
+  const sample = rows.slice(0, 12);
+  let best = { score: -1, headerRow: -1, map: { code: -1, date: -1, time: -1, datetime: -1 } };
+  for (let h = -1; h < Math.min(3, rows.length); h++) {
+    const dataRows = rows.slice(h + 1, h + 9);
+    if (!dataRows.length) continue;
+    const width = Math.max.apply(null, dataRows.map(r => r.length));
+    const map = { code: -1, date: -1, time: -1, datetime: -1 };
+    for (let c = 0; c < width; c++) {
+      const vals = dataRows.map(r => r[c]).filter(v => v != null && v !== '');
+      if (!vals.length) continue;
+      const dt = vals.filter(v => { const p = parseDateTime(v); return p && p.date; }).length;
+      const tm = vals.filter(v => /^\d{1,2}:\d{2}/.test(String(v).trim()) || /^\d{3,4}$/.test(String(v).trim())).length;
+      const cd = vals.filter(looksLikeCode).length;
+      const combined = vals.filter(v => { const p = parseDateTime(v); return p && p.date && p.time; }).length;
+      if (combined >= vals.length * 0.6 && map.datetime < 0) map.datetime = c;
+      else if (dt >= vals.length * 0.6 && map.date < 0) map.date = c;
+      if (tm >= vals.length * 0.6 && map.time < 0) map.time = c;
+      if (cd >= vals.length * 0.6 && map.code < 0) map.code = c;
+    }
+    let score = 0;
+    if (map.code >= 0) score += 2;
+    if (map.datetime >= 0) score += 3; else if (map.date >= 0 && map.time >= 0) score += 3; else if (map.date >= 0) score += 1;
+    if (score > best.score) best = { score, headerRow: h, map };
+  }
+  return best;
+}
+
+/* ---------- بصمات ← أيام ---------- */
+function shiftForEmp(emp) { return shiftOf(emp); }
+function buildImportDays(punches) {
+  const groups = {};
+  punches.forEach(p => {
+    const key = p.empId + '|' + p.day;
+    (groups[key] = groups[key] || { empId: p.empId, day: p.day, times: [] }).times.push(p.ts);
+  });
+  const days = [], skipped = [];
+  Object.keys(groups).forEach(k => {
+    const g = groups[k], emp = empById(g.empId);
+    if (!emp) return;
+    const sh = shiftOf(emp);
+    const [, e0] = shiftBounds(sh);
+    g.times.sort((a, b) => a - b);
+    const dayStart = dayStartMs(g.day);
+    const inMs = g.times[0];
+    const outMs = g.times.length > 1 ? g.times[g.times.length - 1] : null;
+    const inMin = Math.round((inMs - dayStart) / 60000);
+    let outMin = outMs != null ? Math.round((outMs - dayStart) / 60000) : null;
+    if (outMin != null && outMin <= inMin) outMin += 1440;
+    const workedMin = outMin != null ? outMin - inMin : 0;
+    const lateMin = Math.max(0, inMin - (toMin(sh.start) + (sh.grace || 0)));
+    const otMin = outMin != null ? Math.max(0, outMin - e0) : 0;
+    const d = {
+      empId: g.empId, day: g.day, inMin, outMin, workedMin, lateMin, otMin,
+      count: g.times.length, times: g.times,
+      manual: !!db.overrides[g.empId + '|' + g.day]
+    };
+    if (d.manual) skipped.push(d); else days.push(d);
+  });
+  days.sort((a, b) => a.day.localeCompare(b.day) || (empById(a.empId).name || '').localeCompare(empById(b.empId).name || '', 'ar'));
+  skipped.sort((a, b) => a.day.localeCompare(b.day));
+  return { days, skipped };
+}
+
+/* ---------- شاشة الاستيراد ---------- */
+function impReset() {
+  IMP.step = 'file'; IMP.fileName = ''; IMP.kind = ''; IMP.rows = [];
+  IMP.headerRow = -1; IMP.map = { code: -1, date: -1, time: -1, datetime: -1 };
+  IMP.punches = []; IMP.days = []; IMP.skipped = []; IMP.unmatched = []; IMP.dup = 0; IMP.error = '';
+}
+function view_import() {
+  if (IMP.step === 'file') return impFileUI();
+  if (IMP.step === 'map') return impMapUI();
+  if (IMP.step === 'match') return impMatchUI();
+  if (IMP.step === 'preview') return impPreviewUI();
+  return impDoneUI();
+}
+function impFileUI() {
+  const last = (db.imports || []).slice().sort((a, b) => b.at - a.at).slice(0, 5);
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">استيراد بصمة الماكينة</h2><p>اختار الملف اللي طلع من ماكينة البصمة، والبرنامج يقرأه ويعرضلك قبل ما يحفظ أي حاجة.</p></div></div>'
+    + '<div class="card card-pad" style="text-align:center;padding:26px 18px">'
+    + '  <div class="avatar" style="width:56px;height:56px;margin:0 auto 12px;font-size:22px">' + svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 26) + '</div>'
+    + '  <div class="bold" style="font-size:16px;margin-bottom:4px">ملف الحضور من الماكينة</div>'
+    + '  <div class="small muted" style="margin-bottom:16px">CSV أو نص مفصول بتاب أو فاصلة، أو Excel (xlsx)، أو ملف الماكينة اللي كل سطر فيه بصمة.</div>'
+    + '  <button class="btn btn-primary" data-action="impChoose" style="min-height:52px">اختار الملف</button>'
+    + '  <input type="file" id="impFile" accept=".csv,.txt,.dat,.tsv,.log,.xls,.xlsx,.xml,.html,text/csv" hidden>'
+    + (IMP.error ? '<div class="demo-bar" style="margin-top:16px;background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)">' + esc(IMP.error) + '</div>' : '')
+    + '</div>'
+    + '<div class="card card-pad" style="margin-top:14px"><div class="section-title">إزاي بيشتغل</div>'
+    + '  <div class="small muted" style="line-height:1.9">1) بيقرأ الملف ويعرض أول صفوف زي ما هي.<br>2) بتأكد أو تغيّر عمود كود الموظف والتاريخ والوقت.<br>3) بيربط كود الماكينة باسم الموظف، ويفتكر الربط للمرة الجاية.<br>4) بتشوف الأيام بالساعات والتأخير والإضافي قبل الحفظ.<br>5) أي يوم عدّلته بإيدك مش بيتغيّر، ونفس الملف لو اترفع تاني مش بيتكرر.</div></div>'
+    + (last.length ? '<div class="card card-pad" style="margin-top:14px"><div class="section-title">آخر عمليات الاستيراد</div>'
+      + last.map(im => '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="small bold">' + esc(im.fileName) + '</div>'
+        + '<div class="tiny muted">' + new Date(im.at).toLocaleString('ar-EG') + ' · ' + im.punches + ' بصمة · ' + im.days + ' يوم</div></div>'
+        + '<button class="btn btn-sm btn-danger" data-action="impUndo" data-id="' + im.id + '">تراجع</button></div>').join('')
+      + '</div>' : '');
+}
+function impMapUI() {
+  const rows = IMP.rows;
+  const width = Math.max.apply(null, rows.slice(0, 10).map(r => r.length));
+  const headerOpts = ['<option value="-1"' + (IMP.headerRow === -1 ? ' selected' : '') + '>مفيش عنوان (البيانات من أول سطر)</option>']
+    .concat(rows.slice(0, 3).map((r, i) => '<option value="' + i + '"' + (IMP.headerRow === i ? ' selected' : '') + '>السطر ' + (i + 1) + ': ' + esc(r.slice(0, 4).join(' | ').slice(0, 60)) + '</option>'))
+    .join('');
+  const colOpts = (sel) => {
+    let out = '<option value="-1"' + (sel === -1 ? ' selected' : '') + '>—</option>';
+    for (let c = 0; c < width; c++) {
+      const head = IMP.headerRow >= 0 && rows[IMP.headerRow] ? rows[IMP.headerRow][c] : '';
+      out += '<option value="' + c + '"' + (sel === c ? ' selected' : '') + '>عمود ' + (c + 1) + (head ? ': ' + esc(String(head).slice(0, 18)) : '') + '</option>';
+    }
+    return out;
+  };
+  const previewRows = rows.slice(0, 8).map(r => '<tr>' + Array.from({ length: width }, (_, c) => '<td class="small mono">' + esc(r[c] || '') + '</td>').join('') + '</tr>').join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">' + esc(IMP.fileName) + '</h2><p>قريت ' + rows.length + ' سطر · ' + width + ' عمود. ظبّط الأعمدة لو التخمين غلط.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impReset">ملف تاني</button></div></div>'
+    + '<div class="card card-pad" style="margin-bottom:14px">'
+    + '  <label class="field"><span>صف العنوان</span><select class="input" id="impHeader">' + headerOpts + '</select></label>'
+    + '  <div class="form-grid">'
+    + '    <label class="field"><span>كود الموظف</span><select class="input" id="impCode">' + colOpts(IMP.map.code) + '</select></label>'
+    + '    <label class="field"><span>عمود التاريخ والوقت مع بعض</span><select class="input" id="impDatetime">' + colOpts(IMP.map.datetime) + '</select></label>'
+    + '    <label class="field"><span>عمود التاريخ</span><select class="input" id="impDate">' + colOpts(IMP.map.date) + '</select></label>'
+    + '    <label class="field"><span>عمود الوقت</span><select class="input" id="impTime">' + colOpts(IMP.map.time) + '</select></label>'
+    + '  </div>'
+    + '  <div class="tiny muted">لو التاريخ والوقت في عمود واحد اختار «عمود التاريخ والوقت» وسيب التاريخ والوقت على «—».</div>'
+    + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">أول الصفوف زي ما اتقرت</div></div>'
+    + '<div class="scroll-x"><table class="tbl" style="min-width:' + (width * 90) + 'px"><tbody>' + previewRows + '</tbody></table></div></div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impToMatch">كمّل لربط الموظفين</button>'
+    + '<button class="btn" data-action="impReset">إلغاء</button></div>';
+}
+function impReadMapping() {
+  IMP.headerRow = Number($('#impHeader').value);
+  IMP.map = {
+    code: Number($('#impCode').value),
+    datetime: Number($('#impDatetime').value),
+    date: Number($('#impDate').value),
+    time: Number($('#impTime').value)
+  };
+}
+function impBuildPunches() {
+  const rows = IMP.rows;
+  const start = IMP.headerRow + 1;
+  const punches = []; const codes = {}; let bad = 0;
+  for (let i = start; i < rows.length; i++) {
+    const r = rows[i]; if (!r) continue;
+    const code = String(r[IMP.map.code] == null ? '' : r[IMP.map.code]).trim();
+    if (!code) continue;
+    let date = null, time = null;
+    if (IMP.map.datetime >= 0) { const p = parseDateTime(r[IMP.map.datetime]); if (p) { date = p.date; time = p.time; } }
+    else {
+      if (IMP.map.date >= 0) { const p = parseDateTime(r[IMP.map.date]); if (p) { date = p.date; time = p.time; } }
+      if (IMP.map.time >= 0) { const t = parseTimeOnly(r[IMP.map.time]); if (t) time = t; }
+    }
+    if (!date || !time) { bad++; continue; }
+    const ts = parseISO(date).getTime() + toMin(time) * 60000;
+    punches.push({ code, date, time, ts });
+    codes[code] = (codes[code] || 0) + 1;
+  }
+  IMP.punches = punches;
+  IMP.badRows = bad;
+  IMP.codes = codes;
+}
+function impMatchUI() {
+  const codes = Object.keys(IMP.codes || {});
+  const saved = db.codeMap || {};
+  const opts = db.employees.map(e => '<option value="' + e.id + '">' + esc(e.name) + (e.code ? ' (' + esc(e.code) + ')' : '') + '</option>').join('');
+  const rows = codes.map(code => {
+    let guess = saved[code] || '';
+    if (!guess) { const e = db.employees.find(x => String(x.code || '') === String(code)); if (e) guess = e.id; }
+    return '<div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--line-2)"><div><div class="bold small mono">' + esc(code) + '</div>'
+      + '<div class="tiny muted">' + IMP.codes[code] + ' بصمة' + (guess ? '' : ' · مش متطابق') + '</div></div>'
+      + '<select class="input input-sm" style="max-width:210px" data-match="' + esc(code) + '"><option value="">— اختار موظف —</option>'
+      + db.employees.map(e => '<option value="' + e.id + '"' + (guess === e.id ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('') + '</select></div>';
+  }).join('');
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">ربط أكواد الماكينة بالموظفين</h2><p>' + codes.length + ' كود في الملف · ' + IMP.punches.length + ' بصمة صالحة' + (IMP.badRows ? ' · ' + IMP.badRows + ' سطر مش مفهوم' : '') + '. الربط بيتحفظ للمرة الجاية.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impBackMap">رجوع للأعمدة</button></div></div>'
+    + '<div class="card card-pad">' + (rows || '<div class="empty">مفيش أكواد في الملف</div>') + '</div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impToPreview">اعرض الأيام قبل الحفظ</button></div>';
+}
+function impPreviewUI() {
+  const days = IMP.days || [], skipped = IMP.skipped || [];
+  const rows = days.map(d => {
+    const e = empById(d.empId);
+    return '<tr><td class="small bold">' + esc(e ? e.name : '—') + '</td><td class="small mono">' + DAYS_SHORT[parseISO(d.day).getDay()] + ' ' + Number(d.day.slice(-2)) + '/' + Number(d.day.slice(5, 7)) + '</td>'
+      + '<td class="small mono">' + hm(d.inMin) + '</td><td class="small mono">' + (d.outMin != null ? outLabel(d.outMin) : '—') + '</td>'
+      + '<td class="num small">' + (d.workedMin ? fmtDur(d.workedMin) : '—') + '</td>'
+      + '<td class="num small" style="color:var(--warn)">' + (d.lateMin || '—') + '</td>'
+      + '<td class="num small" style="color:var(--accent-text)">' + (d.otMin || '—') + '</td>'
+      + '<td class="num small">' + d.count + '</td></tr>';
+  }).join('');
+  const unmatched = (IMP.unmatched || []);
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">مراجعة قبل الحفظ</h2><p>' + days.length + ' يوم هيتكتب · ' + skipped.length + ' يوم معدّل يدوي مش هيتغيّر · ' + IMP.dup + ' بصمة مكررة هتتخطى.</p></div>'
+    + '<div class="row"><button class="btn" data-action="impBackMatch">رجوع للربط</button></div></div>'
+    + (unmatched.length ? '<div class="demo-bar" style="background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn-ink)">' + svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', 16)
+      + ' أكواد مش مربوطة بموظف ومش هتتستورد: ' + unmatched.map(c => esc(c)).join(' · ') + '</div>' : '')
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '<div class="kpi accent"><div class="k-label">أيام هتتكتب</div><div class="k-value">' + days.length + '</div><div class="k-note">' + days.reduce((s, d) => s + d.count, 0) + ' بصمة</div></div>'
+    + '<div class="kpi"><div class="k-label">ساعات العمل</div><div class="k-value">' + num(days.reduce((s, d) => s + d.workedMin, 0) / 60, 1) + '</div><div class="k-note">إجمالي الساعات</div></div>'
+    + '<div class="kpi"><div class="k-label">تأخير</div><div class="k-value">' + days.reduce((s, d) => s + d.lateMin, 0) + '</div><div class="k-note">دقيقة</div></div>'
+    + '<div class="kpi"><div class="k-label">إضافي</div><div class="k-value">' + num(days.reduce((s, d) => s + d.otMin, 0) / 60, 1) + '</div><div class="k-note">ساعة</div></div>'
+    + '</div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="section-title">الأيام</div></div>'
+    + '<div class="scroll-x"><table class="tbl" style="min-width:520px"><thead><tr><th>الموظف</th><th>اليوم</th><th>حضور</th><th>انصراف</th><th>ساعات</th><th>تأخير</th><th>إضافي</th><th>بصمات</th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="8"><div class="empty">مفيش أيام مفهومة</div></td></tr>') + '</tbody></table></div></div>'
+    + (skipped.length ? '<div class="card card-pad" style="margin-top:14px"><div class="section-title">أيام مش هتتغيّر (معدّلة بإيدك)</div>'
+      + skipped.slice(0, 10).map(d => { const e = empById(d.empId); return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line-2)"><div class="small">' + esc(e ? e.name : '—') + ' · ' + d.day + '</div><span class="badge badge-warn">اتخطى</span></div>'; }).join('') + '</div>' : '')
+    + '<div class="row" style="margin-top:14px"><button class="btn btn-primary" data-action="impSave">احفظ الحضور</button>'
+    + '<button class="btn" data-action="impReset">إلغاء</button></div>';
+}
+function impDoneUI() {
+  const im = IMP.lastResult;
+  return ''
+    + '<div class="page-head"><div><h2 style="font-size:16px">تم الاستيراد</h2><p>الحضور اتكتب في التايم شيت. تقدر ترجع لأي يوم وتعدله بإيدك.</p></div></div>'
+    + (im ? '<div class="kpi-grid" style="margin-bottom:14px">'
+      + '<div class="kpi accent"><div class="k-label">أيام مكتوبة</div><div class="k-value">' + im.days + '</div><div class="k-note">من ' + im.punches + ' بصمة</div></div>'
+      + '<div class="kpi"><div class="k-label">أيام اتخطت</div><div class="k-value">' + im.skipped + '</div><div class="k-note">معدّلة يدوي</div></div>'
+      + '<div class="kpi"><div class="k-label">بصمات مكررة</div><div class="k-value">' + im.dup + '</div><div class="k-note">اتخطت</div></div>'
+      + '</div>' : '')
+    + '<div class="row"><button class="btn btn-primary" data-action="impNew">استيراد ملف تاني</button>'
+    + '<button class="btn" data-action="impGoTimesheet">التايم شيت</button></div>';
+}
+
+/* ---------- خطوات الاستيراد ---------- */
+async function impAfterFile(file) {
+  IMP.error = '';
+  try {
+    const res = await readImportFile(file);
+    IMP.fileName = file.name;
+    IMP.kind = res.kind;
+    IMP.rows = res.rows;
+    if (!res.rows.length) { IMP.error = 'الملف فاضي أو مش مفهوم'; IMP.step = 'file'; route(); return; }
+    const g = guessMapping(res.rows);
+    IMP.headerRow = g.headerRow;
+    IMP.map = g.map;
+    IMP.step = 'map';
+  } catch (e) {
+    IMP.error = e.message || 'مش قادر أقرا الملف';
+    IMP.step = 'file';
+  }
+  route();
+}
+function impToMatch() {
+  impReadMapping();
+  if (IMP.map.code < 0) { toast('اختار عمود كود الموظف', true); return; }
+  if (IMP.map.datetime < 0 && IMP.map.date < 0) { toast('اختار عمود التاريخ أو التاريخ والوقت', true); return; }
+  if (IMP.map.datetime < 0 && IMP.map.time < 0) { toast('اختار عمود الوقت', true); return; }
+  impBuildPunches();
+  if (!IMP.punches.length) { toast('مفيش بصمات مفهومة بالأعمدة دي', true); return; }
+  IMP.step = 'match';
+  route();
+}
+function impApplyMatching() {
+  const selects = $$('[data-match]');
+  const map = {}; const unmatched = [];
+  selects.forEach(sel => {
+    const code = sel.dataset.match;
+    if (sel.value) map[code] = sel.value; else unmatched.push(code);
+  });
+  db.codeMap = db.codeMap || {};
+  Object.keys(map).forEach(code => { db.codeMap[code] = map[code]; });
+  IMP.unmatched = unmatched;
+  IMP.punches = IMP.punches.filter(p => map[p.code]).map(p => {
+    const empId = map[p.code];
+    const emp = empById(empId);
+    return { empId, code: p.code, date: p.date, time: p.time, ts: p.ts, day: importBusinessDay(emp, p.date, p.time) };
+  });
+  // مكرر: نفس الموظف ونفس الدقيقة موجودة قبل كده
+  const seen = {};
+  (db.punches || []).forEach(p => { seen[p.empId + '|' + Math.round(p.ts / 60000)] = 1; });
+  let dup = 0;
+  IMP.punches = IMP.punches.filter(p => {
+    const k = p.empId + '|' + Math.round(p.ts / 60000);
+    if (seen[k]) { dup++; return false; }
+    seen[k] = 1; return true;
+  });
+  IMP.dup = dup;
+  const built = buildImportDays(IMP.punches);
+  IMP.days = built.days; IMP.skipped = built.skipped;
+  IMP.step = 'preview';
+  route();
+}
+function importBusinessDay(emp, date, time) {
+  const sh = shiftOf(emp);
+  const [, e0] = shiftBounds(sh);
+  const t = toMin(time);
+  if (e0 > 1440 && t < (e0 - 1440) + 120) return addDays(date, -1);
+  return date;
+}
+function impSave() {
+  const days = IMP.days || [];
+  if (!days.length) { toast('مفيش أيام للحفظ', true); return; }
+  const importId = uid('imp');
+  const manualDays = {};
+  (IMP.skipped || []).forEach(d => { manualDays[d.empId + '|' + d.day] = 1; });
+  const byDay = {};
+  IMP.punches.forEach(p => { (byDay[p.empId + '|' + p.day] = byDay[p.empId + '|' + p.day] || []).push(p); });
+  let written = 0;
+  Object.keys(byDay).forEach(k => {
+    if (manualDays[k]) return;
+    byDay[k].forEach(p => {
+      db.punches.push({ id: uid('p'), empId: p.empId, type: 'in', ts: p.ts, day: p.day, source: 'import', importId });
+      written++;
+    });
+  });
+  const rec = {
+    id: importId, fileName: IMP.fileName, at: Date.now(),
+    punches: written, days: days.length, skipped: (IMP.skipped || []).length, dup: IMP.dup || 0,
+    rows: IMP.rows.length, kind: IMP.kind
+  };
+  db.imports = db.imports || [];
+  db.imports.push(rec);
+  save();
+  IMP.lastResult = rec;
+  IMP.step = 'done';
+  toast('تم استيراد ' + days.length + ' يوم');
+  route();
+}
+function impUndo(id) {
+  const rec = (db.imports || []).find(x => x.id === id);
+  if (!rec) return;
+  confirmBox('تراجع عن الاستيراد', 'هتتشال ' + rec.punches + ' بصمة اتستوردت من «' + rec.fileName + '». الأيام اللي عدّلتها بإيدك مش هتتأثر.', 'تراجع', () => {
+    db.punches = db.punches.filter(p => p.importId !== id);
+    db.imports = db.imports.filter(x => x.id !== id);
+    save(); closeModal(); route(); toast('تم التراجع');
+  });
+}
+
+/* ---------- المرتبات ---------- */
+let payMonth = monthKey(todayISO());
+function view_payroll() {
+  const mk = payMonth;
+  const pr = getPayroll(mk);
+  const act = db.employees.filter(e => e.active);
+  const lines = pr ? pr.lines : act.map(e => payLine(e, mk));
+  const tot = payrollTotals(lines);
+  const closed = pr && pr.status === 'closed';
+  const rows = lines.map(l => {
+    return '<tr><td><div class="bold small">' + esc(l.name) + '</div><div class="tiny muted">' + esc(l.job || '') + ' · ' + esc(deptName(l.deptId)) + '</div></td>'
+      + '<td class="num small">' + l.present + '</td>'
+      + '<td class="num small">' + num(l.hours, 1) + '</td>'
+      + '<td class="num small">' + money(l.base) + '</td>'
+      + '<td class="num small" style="color:var(--accent-text)">' + (l.otPay ? '+' + money(l.otPay) : '—') + '</td>'
+      + '<td class="num small" style="color:var(--danger)">' + (l.lateDed + l.absenceDed + l.otherDed ? '−' + money(l.lateDed + l.absenceDed + l.otherDed) : '—') + '</td>'
+      + '<td class="num small" style="color:var(--warn)">' + (l.adv ? '−' + money(l.adv) : '—') + '</td>'
+      + '<td class="num bold">' + money(l.net) + '</td>'
+      + '<td><button class="btn btn-sm" data-action="slipOpen" data-id="' + l.empId + '" data-month="' + mk + '">قسيمة</button></td></tr>';
+  }).join('');
+  const cards = lines.map(l =>
+    '<div class="card card-pad" style="padding:13px"><div class="row" style="gap:10px;align-items:center"><div class="avatar">' + esc(l.name.trim().charAt(0)) + '</div>'
+    + '<div style="min-width:0;flex:1"><div class="bold small">' + esc(l.name) + '</div><div class="tiny muted">' + l.present + ' يوم · ' + num(l.hours, 1) + ' ساعة' + (l.adv ? ' · سلفة ' + money(l.adv) : '') + '</div></div>'
+    + '<div dir="ltr" style="text-align:left;white-space:nowrap"><div class="bold mono" style="font-size:16px">' + money(l.net) + ' <span class="tiny muted" dir="rtl">' + esc(db.settings.currency) + '</span></div></div></div>'
+    + '<div class="row" style="gap:6px;margin-top:10px"><button class="btn btn-sm" style="flex:1" data-action="slipOpen" data-id="' + l.empId + '" data-month="' + mk + '">قسيمة الراتب</button>'
+    + '<button class="btn btn-sm" style="flex:1" data-action="tsPickGo" data-id="' + l.empId + '">التايم شيت</button></div></div>').join('');
+  return ''
+    + '<div class="ts-head"><div class="month-nav"><button class="icon-btn" data-action="payMonth" data-d="-1">›</button><div class="m-label">' + monthLabel(mk) + '</div><button class="icon-btn" data-action="payMonth" data-d="1">‹</button></div>'
+    + '<div class="row"><button class="btn btn-sm" data-action="payExport">تصدير CSV</button>'
+    + (closed ? '<button class="btn btn-sm" data-action="payReopen">فتح الشهر</button>' : '<button class="btn btn-sm btn-primary" data-action="payRun">' + (pr ? 'إعادة الحساب' : 'احسب المسير') + '</button>')
+    + '</div></div>'
+    + (closed ? '<div class="demo-bar" style="background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text)">الشهر ده معتمد ومقفول. أي تعديل في الحضور بعد كده مش بيغيّر المسير غير لو فتحته تاني.</div>' : '')
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '<div class="kpi accent"><div class="k-label">إجمالي المرتبات ' + monthLabel(mk) + '</div><div class="k-value">' + money(tot.net) + '</div><div class="k-note">' + esc(db.settings.currency) + ' · ' + tot.count + ' موظف · ' + (pr ? (closed ? 'معتمد' : 'مسير محفوظ') : 'حساب مبدئي') + '</div></div>'
+    + '<div class="kpi"><div class="k-label">الأساسي</div><div class="k-value">' + money(tot.base) + '</div><div class="k-note">قبل الإضافي والخصم</div></div>'
+    + '<div class="kpi"><div class="k-label">إضافي ومكافآت</div><div class="k-value">' + money(tot.otPay + tot.bonus) + '</div><div class="k-note">+ على المرتب</div></div>'
+    + '<div class="kpi"><div class="k-label">خصم وسلف</div><div class="k-value">' + money(tot.lateDed + tot.absenceDed + tot.otherDed + tot.adv) + '</div><div class="k-note">− من المرتب</div></div>'
+    + '</div>'
+    + '<div class="card only-wide"><div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>أيام</th><th>ساعات</th><th>الأساسي</th><th>إضافي</th><th>خصم/غياب</th><th>سلفة</th><th>الصافي</th><th></th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="9"><div class="empty">مفيش موظفين</div></td></tr>') + '</tbody>'
+    + '<tfoot><tr><td>الإجمالي</td><td class="num">—</td><td class="num">' + num(lines.reduce((s, l) => s + l.hours, 0), 1) + '</td><td class="num">' + money(tot.base) + '</td><td class="num">' + money(tot.otPay) + '</td><td class="num">' + money(tot.lateDed + tot.absenceDed + tot.otherDed) + '</td><td class="num">' + money(tot.adv) + '</td><td class="num">' + money(tot.net) + '</td><td></td></tr></tfoot></table></div></div>'
+    + '<div class="only-phone"><div class="grid">' + (cards || '<div class="card"><div class="empty">مفيش موظفين</div></div>') + '</div></div>'
+    + '<div class="row" style="margin-top:14px">'
+    + (closed ? '' : '<button class="btn btn-primary" data-action="payClose">اعتماد الشهر وقفله</button>')
+    + '<button class="btn" data-action="payPrintAll">طباعة كل القسايم</button></div>';
+}
+function slipHTML(l, mk) {
+  const s = db.settings;
+  return '<div class="payslip ps">'
+    + '<div class="ps-head"><div><div class="ps-shop">' + esc(s.companyName || 'الشركة') + '</div><div class="ps-sub">قسيمة راتب — ' + monthLabel(mk) + '</div></div>'
+    + '<div class="ps-title">قسيمة راتب</div></div>'
+    + '<div class="ps-who"><b>' + esc(l.name) + '</b> — ' + esc(l.job || '') + ' · ' + esc(deptName(l.deptId)) + '<br>'
+    + 'نوع الأجر: ' + wageLabel(l.wageType) + ' ' + money(l.wage) + ' ' + esc(s.currency) + '<br>'
+    + 'حضور: ' + l.present + ' يوم · إجازة مدفوعة: ' + (l.leave + l.holiday) + ' · بدون أجر: ' + l.unpaid + ' · ساعات: ' + num(l.hours, 1) + '<br>'
+    + 'تأخير: ' + l.lateMin + ' دقيقة · إضافي: ' + l.otMin + ' دقيقة</div>'
+    + '<table><thead><tr><th>البيان</th><th style="width:34%">المبلغ</th></tr></thead><tbody>'
+    + '<tr><td>الأجر الأساسي</td><td class="num">' + money(l.base) + '</td></tr>'
+    + (l.absenceDed ? '<tr><td>خصم غياب وبدون أجر (' + (l.absent + l.unpaid) + ' يوم)</td><td class="num">− ' + money(l.absenceDed) + '</td></tr>' : '')
+    + (l.otPay ? '<tr><td>إضافي (' + num(l.otMin / 60, 1) + ' ساعة × ' + num(s.overtimeRate, 2) + ')</td><td class="num">+ ' + money(l.otPay) + '</td></tr>' : '')
+    + (l.lateDed ? '<tr><td>خصم تأخير (' + l.lateMin + ' دقيقة)</td><td class="num">− ' + money(l.lateDed) + '</td></tr>' : '')
+    + (l.bonus ? '<tr><td>مكافأة</td><td class="num">+ ' + money(l.bonus) + '</td></tr>' : '')
+    + (l.otherDed ? '<tr><td>خصومات أخرى</td><td class="num">− ' + money(l.otherDed) + '</td></tr>' : '')
+    + (l.adv ? '<tr><td>سلفة (' + l.advCount + ')</td><td class="num">− ' + money(l.adv) + '</td></tr>' : '')
+    + '</tbody></table>'
+    + '<div class="ps-net"><span>الصافي المستحق</span><span>' + money(l.net) + ' ' + esc(s.currency) + '</span></div>'
+    + '<div class="ps-note">القسيمة اتحسبت من التايم شيت الفعلي والإجازات المعتمدة. لو في أي فرق راجعها مع الإدارة قبل الاستلام.</div>'
+    + '<div class="ps-sign"><span>توقيع الموظف: ..................</span><span>توقيع الإدارة: ..................</span></div>'
+    + '</div>';
+}
+function slipOpen(empId, mk) {
+  const e = empById(empId);
+  if (!e) return;
+  const pr = getPayroll(mk);
+  const l = pr ? (pr.lines.find(x => x.empId === empId) || payLine(e, mk)) : payLine(e, mk);
+  openModal({
+    title: 'قسيمة ' + e.name,
+    body: slipHTML(l, mk),
+    foot: '<button class="btn btn-primary" data-action="slipPrint">طباعة</button><button class="btn" data-action="slipShare">مشاركة</button><button class="btn" data-close="1">إغلاق</button>'
+  });
+  window.__slip = l;
+}
+function slipText(l, mk) {
+  const s = db.settings;
+  return 'قسيمة راتب ' + monthLabel(mk) + '\n' + (s.companyName || '') + '\n' + l.name + '\n'
+    + 'أيام حضور: ' + l.present + ' · ساعات: ' + num(l.hours, 1) + '\n'
+    + 'الأساسي: ' + money(l.base) + (l.absenceDed ? ' · خصم غياب: ' + money(l.absenceDed) : '')
+    + (l.otPay ? ' · إضافي: +' + money(l.otPay) : '') + (l.lateDed ? ' · خصم تأخير: ' + money(l.lateDed) : '')
+    + (l.bonus ? ' · مكافأة: +' + money(l.bonus) : '') + (l.adv ? ' · سلفة: ' + money(l.adv) : '')
+    + '\nالصافي: ' + money(l.net) + ' ' + s.currency;
+}
+
+/* ---------- التقارير ---------- */
+let repMonth = monthKey(todayISO());
+function view_reports() {
+  const mk = repMonth;
+  const act = db.employees.filter(e => e.active);
+  const lines = act.map(e => ({ e, l: payLine(e, mk) }));
+  const tot = payrollTotals(lines.map(x => x.l));
+  const rows = lines.map(({ e, l }) => '<tr><td class="small bold">' + esc(e.name) + '<div class="tiny muted">' + esc(deptName(e.deptId)) + '</div></td><td class="num">' + l.present + '</td><td class="num">' + l.absent + '</td>'
+    + '<td class="num">' + (l.leave + l.holiday) + '</td><td class="num">' + num(l.hours, 1) + '</td>'
+    + '<td class="num">' + l.lateMin + '</td><td class="num">' + num(l.otMin / 60, 1) + '</td><td class="num bold">' + money(l.net) + '</td></tr>').join('');
+  const months = [];
+  for (let i = 5; i >= 0; i--) months.push(shiftMonth(mk, -i));
+  const costByMonth = months.map(m => ({ m, v: act.reduce((s, e) => s + payLine(e, m).net, 0) }));
+  const maxCost = Math.max(1, ...costByMonth.map(x => x.v));
+  const bars = costByMonth.map(x => '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0">'
+    + '<div class="tiny muted mono">' + (x.v ? money(x.v) : '0') + '</div>'
+    + '<div style="width:100%;background:var(--accent);border-radius:6px 6px 0 0;height:' + Math.max(4, Math.round(x.v / maxCost * 96)) + 'px;opacity:' + (x.m === mk ? '1' : '.45') + '"></div>'
+    + '<div class="tiny muted" style="white-space:nowrap">' + MONTHS_AR[Number(x.m.slice(5)) - 1].slice(0, 4) + '</div></div>').join('');
+  const deptRows = db.departments.map(d => {
+    const ls = act.filter(e => e.deptId === d.id).map(e => payLine(e, mk));
+    if (!ls.length) return '';
+    const t = payrollTotals(ls);
+    return '<tr><td class="small bold">' + esc(d.name) + '</td><td class="num">' + ls.length + '</td><td class="num">' + ls.reduce((s, l) => s + l.present, 0) + '</td><td class="num">' + num(ls.reduce((s, l) => s + l.hours, 0), 1) + '</td><td class="num bold">' + money(t.net) + '</td></tr>';
+  }).join('');
+  return ''
+    + '<div class="ts-head"><div class="month-nav"><button class="icon-btn" data-action="repMonth" data-d="-1">›</button><div class="m-label">' + monthLabel(mk) + '</div><button class="icon-btn" data-action="repMonth" data-d="1">‹</button></div>'
+    + '<div class="row"><button class="btn btn-sm" data-action="repExport">تصدير التقرير CSV</button></div></div>'
+    + '<div class="kpi-grid" style="margin-bottom:14px">'
+    + '<div class="kpi accent"><div class="k-label">تكلفة المرتبات</div><div class="k-value">' + money(tot.net) + '</div><div class="k-note">' + tot.count + ' موظف</div></div>'
+    + '<div class="kpi"><div class="k-label">إجمالي أيام الحضور</div><div class="k-value">' + lines.reduce((s, x) => s + x.l.present, 0) + '</div><div class="k-note">يوم عمل</div></div>'
+    + '<div class="kpi"><div class="k-label">إجمالي التأخير</div><div class="k-value">' + lines.reduce((s, x) => s + x.l.lateMin, 0) + '</div><div class="k-note">دقيقة</div></div>'
+    + '<div class="kpi"><div class="k-label">إجمالي الإضافي</div><div class="k-value">' + num(lines.reduce((s, x) => s + x.l.otMin, 0) / 60, 1) + '</div><div class="k-note">ساعة</div></div>'
+    + '</div>'
+    + '<div class="card card-pad" style="margin-bottom:14px"><div class="section-title">تكلفة المرتبات آخر 6 شهور</div><div style="display:flex;gap:8px;align-items:flex-end;height:150px;padding-top:6px">' + bars + '</div></div>'
+    + '<div class="card"><div class="card-pad" style="padding-bottom:0"><div class="section-title">ملخص الحضور والإجازات — ' + monthLabel(mk) + '</div></div>'
+    + '<div class="scroll-x"><table class="tbl"><thead><tr><th>الموظف</th><th>حضور</th><th>غياب</th><th>إجازة/عيد</th><th>ساعات</th><th>تأخير (د)</th><th>إضافي (س)</th><th>المرتب</th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="8"><div class="empty">مفيش بيانات</div></td></tr>') + '</tbody>'
+    + '<tfoot><tr><td>الإجمالي</td><td class="num">' + lines.reduce((s, x) => s + x.l.present, 0) + '</td><td class="num">' + lines.reduce((s, x) => s + x.l.absent, 0) + '</td>'
+    + '<td class="num">' + lines.reduce((s, x) => s + x.l.leave + x.l.holiday, 0) + '</td>'
+    + '<td class="num">' + num(lines.reduce((s, x) => s + x.l.hours, 0), 1) + '</td><td class="num">' + lines.reduce((s, x) => s + x.l.lateMin, 0) + '</td>'
+    + '<td class="num">' + num(lines.reduce((s, x) => s + x.l.otMin, 0) / 60, 1) + '</td><td class="num">' + money(tot.net) + '</td></tr></tfoot></table></div></div>'
+    + (deptRows ? '<div class="card" style="margin-top:14px"><div class="card-pad" style="padding-bottom:0"><div class="section-title">تكلفة كل قسم</div></div>'
+      + '<div class="scroll-x"><table class="tbl"><thead><tr><th>القسم</th><th>موظفين</th><th>أيام حضور</th><th>ساعات</th><th>التكلفة</th></tr></thead><tbody>' + deptRows + '</tbody></table></div></div>' : '');
+}
+
+/* ---------- الإعدادات ---------- */
+function view_settings() {
+  const s = db.settings;
+  return ''
+    + '<div class="grid-2">'
+    + '<div class="card card-pad"><div class="section-title">بيانات الشركة والحساب</div>'
+    + '<label class="field"><span>اسم الشركة</span><input class="input" id="setName" value="' + esc(s.companyName) + '" placeholder="اسم شركتك"></label>'
+    + '<label class="field"><span>العملة</span><input class="input" id="setCur" value="' + esc(s.currency) + '"></label>'
+    + '<div class="form-grid"><label class="field"><span>ساعات اليوم</span><input class="input" id="setDayHours" value="' + s.dayHours + '"></label>'
+    + '<label class="field"><span>أيام الشهر للحساب</span><input class="input" id="setDiv" value="' + s.absenceDivisor + '"></label>'
+    + '<label class="field"><span>معامل الإضافي</span><input class="input" id="setOt" value="' + s.overtimeRate + '"></label>'
+    + '<label class="field"><span>خصم التأخير</span><select class="input" id="setLate"><option value="1"' + (s.deductLate ? ' selected' : '') + '>بيتخصم</option><option value="0"' + (!s.deductLate ? ' selected' : '') + '>مش بيتخصم</option></select></label>'
+    + '<label class="field"><span>إجازة سنوية افتراضية (يوم)</span><input class="input" id="setAnnual" value="' + s.annualDays + '"></label>'
+    + '<label class="field"><span>إجازة مرضية (يوم/سنة)</span><input class="input" id="setSick" value="' + s.sickDays + '"></label>'
+    + '<label class="field"><span>تنبيه قبل انتهاء العقد (يوم)</span><input class="input" id="setCW" value="' + s.contractWarnDays + '"></label>'
+    + '<label class="field"><span>تنبيه قبل انتهاء المستند (يوم)</span><input class="input" id="setDW" value="' + s.docWarnDays + '"></label>'
+    + '<label class="field"><span>بداية اليوم الافتراضي</span><input class="input" type="time" id="setStart" value="' + s.defaultStart + '"></label>'
+    + '<label class="field"><span>نهاية اليوم الافتراضي</span><input class="input" type="time" id="setEnd" value="' + s.defaultEnd + '"></label></div>'
+    + '<button class="btn btn-primary" data-action="setSave">حفظ الإعدادات</button></div>'
+    + '<div class="card card-pad"><div class="section-title">نسخة احتياطية</div>'
+    + '<p class="small muted" style="margin-top:0">البيانات محفوظة على الجهاز ده بس. احفظ نسخة كل فترة، ولو غيّرت الموبايل رجّعها من الملف.</p>'
+    + '<div class="row"><button class="btn btn-primary" data-action="backupSave">' + svg('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 18) + ' حفظ نسخة</button>'
+    + '<button class="btn" data-action="backupRestore">' + svg('<path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/>', 18) + ' رجّع من ملف</button></div>'
+    + '<div class="sep"></div>'
+    + '<div class="section-title" style="color:var(--danger)">مسح البيانات</div>'
+    + '<p class="small muted" style="margin-top:0">يمسح الموظفين والبصمات والإجازات والعقود والسلف والمرتبات من الجهاز. اعمل نسخة الأول.</p>'
+    + '<button class="btn btn-danger" data-action="wipeAll">مسح كل البيانات</button></div>'
+    + '</div>'
+    + '<div class="card card-pad" style="margin-top:14px"><div class="section-title">عن البرنامج</div>'
+    + '<p class="small muted" style="margin:0">موارد بشرية لشركة: موظفين وأقسام ووظائف، حضور وانصراف، إجازات وأعياد، عقود ومستندات، سلف ومرتبات. '
+    + 'الموظفين: ' + db.employees.length + ' · البصمات: ' + db.punches.length + ' · الأقسام: ' + db.departments.length + ' · العقود: ' + db.contracts.length + ' · آخر نسخة: ' + (db.settings.lastBackup || 'لسه مفيش') + '</p></div>';
+}
+function setSave() {
+  const s = db.settings;
+  s.companyName = $('#setName').value.trim();
+  s.currency = $('#setCur').value.trim() || 'ج.م';
+  s.dayHours = Number($('#setDayHours').value) || 8;
+  s.absenceDivisor = Number($('#setDiv').value) || 30;
+  s.overtimeRate = Number($('#setOt').value) || 1.5;
+  s.deductLate = $('#setLate').value === '1';
+  s.annualDays = Number($('#setAnnual').value) || 21;
+  s.sickDays = Number($('#setSick').value) || 14;
+  s.contractWarnDays = Number($('#setCW').value) || 60;
+  s.docWarnDays = Number($('#setDW').value) || 30;
+  s.defaultStart = $('#setStart').value || '09:00';
+  s.defaultEnd = $('#setEnd').value || '17:00';
+  save(); renderShell(); route(); toast('تم حفظ الإعدادات');
+}
+
+/* ---------- ملفات ---------- */
+function download(name, text, mime) {
+  const blob = new Blob(['\ufeff' + text], { type: (mime || 'text/csv') + ';charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function csvCell(v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function toCSV(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n'); }
+
+/* ---------- أفعال ---------- */
+const ACTIONS = {
+  moreSheet,
+  impChoose() { const f = $('#impFile'); if (f) f.click(); },
+  impReset() { impReset(); route(); },
+  impToMatch() { impToMatch(); },
+  impBackMap() { IMP.step = 'map'; route(); },
+  impToPreview() { impApplyMatching(); },
+  impBackMatch() { IMP.step = 'match'; route(); },
+  impSave() { impSave(); },
+  impUndo(id) { impUndo(id); },
+  impNew() { impReset(); route(); },
+  impGoTimesheet() { if (IMP.days && IMP.days.length) tsState.empId = IMP.days[0].empId; go('timesheet'); },
+  confirmYes() { const fn = window.__confirmFn; window.__confirmFn = null; closeModal(); if (fn) fn(); },
+  punchOpen(id) { punchOpen(id); },
+  padKey(k) { padKey(k); },
+  padPunch(type, el) { padPunch(type, el.dataset.id); },
+  punchDone() { closeModal(); route(); },
+  padClear() { padState.digits = ''; padRender(); },
+  padBack() { padState.digits = padState.digits.slice(0, -1); padRender(); },
+  punchDo(type, el) { punchDo(el.dataset.id, type); },
+  clearDemo() {
+    confirmBox('مسح البيانات التجريبية', 'هيتشال الشركة التجريبية بموظفيها وأقسامها وبصماتها وإجازاتها وعقودها، وتفضل ببرنامج فاضي تبدأ بيه بشركتك. متأكد؟', 'امسح التجريبي', () => {
+      db = blankDB(); db.settings.demo = false; save(); renderShell(); go('employees'); toast('البرنامج فاضي وجاهز');
+    });
+  },
+  empNew() { empForm(null); },
+  empEdit(id) { empForm(id); },
+  empSave(id) { empSave(id); },
+  empToggle(id) { empToggle(id); },
+  empDel(id) { empDel(id); },
+  deptNew() { deptForm(null); },
+  deptEdit(id) { deptForm(id); },
+  deptSave(id) { deptSave(id); },
+  deptDel(id) { deptDel(id); },
+  titleNew() { titleForm(); },
+  titleSave() { titleSave(); },
+  titleDel(id) { titleDel(id); },
+  shiftNew() { shiftForm(null); },
+  shiftEdit(id) { shiftForm(id); },
+  shiftSave(id) { shiftSave(id); },
+  shiftDel(id) { shiftDel(id); },
+  assignAll() { assignAll(); },
+  assignSave() { assignSave(); },
+  tsPick(id) { tsState.empId = id; route(); },
+  tsPickGo(id) { tsState.empId = id; tsState.mk = payMonth; go('timesheet'); },
+  tsMonth(d) { tsState.mk = shiftMonth(tsState.mk, Number(d)); route(); },
+  tsToday() { tsState.mk = monthKey(todayISO()); route(); },
+  tsAddDay() { tsAddDay(); },
+  dayEdit(id, el) { dayEdit(el.dataset.id || tsState.empId, el.dataset.date); },
+  daySave(id, el) { daySave(id, el.dataset.date); },
+  dayReset(id, el) { dayReset(id, el.dataset.date); },
+  tsExport() {
+    const e = empById(tsState.empId), mk = tsState.mk;
+    const rows = [['التاريخ', 'اليوم', 'حضور', 'انصراف', 'ساعات', 'تأخير (د)', 'إضافي (د)', 'الحالة', 'ملاحظة']];
+    monthRecords(e, mk).forEach(r => rows.push([r.date, DAYS_AR[r.dow], r.inMin != null ? hm(r.inMin) : '', r.outMin != null ? hm(r.outMin % 1440) : '',
+      fmtDur(r.workedMin), r.lateMin, r.otMin,
+      r.status === 'present' ? 'حاضر' : r.status === 'absent' ? 'غايب' : r.status === 'leave' ? 'إجازة' : r.status === 'unpaid' ? 'بدون أجر' : r.status === 'holiday' ? 'عيد' : 'راحة', r.note]));
+    download('timesheet-' + e.name + '-' + mk + '.csv', toCSV(rows));
+    toast('تم تنزيل ملف التايم شيت');
+  },
+  leaveNew(id) { leaveForm(id); },
+  leaveSave() { leaveSave(); },
+  leaveApprove(id) { leaveApprove(id); },
+  leaveReject(id) { leaveReject(id); },
+  leaveDel(id) { leaveDel(id); },
+  holidayNew() { holidayForm(); },
+  holidaySave() { holidaySave(); },
+  holidayDel(id) {
+    const h = db.holidays.find(x => x.id === id); if (!h) return;
+    confirmBox('حذف عيد ' + h.name, 'هيرجع اليوم ده يوم عمل عادي.', 'احذف', () => { db.holidays = db.holidays.filter(x => x.id !== id); save(); closeModal(); route(); toast('تم الحذف'); });
+  },
+  contractEdit(id) { contractForm(id); },
+  contractSave(id) { contractSave(id); },
+  contractDel(id) { contractDel(id); },
+  docNew() { docForm(); },
+  docSave() { docSave(); },
+  docDel(id) {
+    const d = db.docs.find(x => x.id === id); if (!d) return;
+    confirmBox('حذف مستند ' + d.title, 'هيتشال من سجل الموظف.', 'احذف', () => { db.docs = db.docs.filter(x => x.id !== id); save(); closeModal(); route(); toast('تم الحذف'); });
+  },
+  advNew(id) { advForm(id); },
+  advSave() { advSave(); },
+  advDel(id) {
+    const a = db.advances.find(x => x.id === id); if (!a) return;
+    confirmBox('حذف السلفة', 'هتتشال السلفة دي من حساب الموظف نهائي.', 'احذف', () => { db.advances = db.advances.filter(x => x.id !== id); save(); route(); toast('تم الحذف'); });
+  },
+  adjNew(id) { adjForm(id); },
+  adjSave() { adjSave(); },
+  adjDel(id) {
+    const a = db.adjusts.find(x => x.id === id); if (!a) return;
+    confirmBox('حذف الحركة', 'هتتشال المكافأة أو الخصم ده.', 'احذف', () => { db.adjusts = db.adjusts.filter(x => x.id !== id); save(); route(); toast('تم الحذف'); });
+  },
+  payMonth(d) { payMonth = shiftMonth(payMonth, Number(d)); route(); },
+  payRun() { runPayroll(payMonth); route(); toast('تم حساب مسير ' + monthLabel(payMonth)); },
+  payClose() {
+    const pr = getPayroll(payMonth) || runPayroll(payMonth);
+    confirmBox('اعتماد مسير ' + monthLabel(payMonth), 'هيتقفل الشهر بإجمالي ' + money(payrollTotals(pr.lines).net) + ' ' + db.settings.currency + '. أي تعديل بعد كده في الحضور مش هيغيّر المسير غير لو فتحته تاني.', 'اعتمد واقفل', () => {
+      pr.status = 'closed'; pr.closedAt = Date.now(); save(); route(); toast('تم اعتماد الشهر');
+    });
+  },
+  payReopen() {
+    const pr = getPayroll(payMonth); if (!pr) return;
+    confirmBox('فتح الشهر تاني', 'الشهر هيرجع مسير مبدئي وتقدر تعدل فيه من جديد.', 'افتح', () => { pr.status = 'draft'; pr.closedAt = null; save(); route(); toast('الشهر اتفتح'); });
+  },
+  slipOpen(el) { slipOpen(el.dataset.id, el.dataset.month); },
+  slipPrint() { window.print(); },
+  slipShare() {
+    const l = window.__slip; if (!l) return;
+    const txt = slipText(l, payMonth);
+    if (navigator.share) navigator.share({ title: 'قسيمة راتب', text: txt }).catch(() => {});
+    else { navigator.clipboard && navigator.clipboard.writeText(txt); toast('اتنسخت القسيمة كنص'); }
+  },
+  payPrintAll() {
+    const pr = getPayroll(payMonth);
+    const lines = pr ? pr.lines : db.employees.filter(e => e.active).map(e => payLine(e, payMonth));
+    openModal({ title: 'قسايم ' + monthLabel(payMonth), body: lines.map(l => slipHTML(l, payMonth)).join('<div style="height:14px"></div>'),
+      foot: '<button class="btn btn-primary" data-action="slipPrint">طباعة الكل</button><button class="btn" data-close="1">إغلاق</button>' });
+  },
+  payExport() {
+    const pr = getPayroll(payMonth);
+    const lines = pr ? pr.lines : db.employees.filter(e => e.active).map(e => payLine(e, payMonth));
+    const rows = [['الموظف', 'الوظيفة', 'القسم', 'نوع الأجر', 'الأجر', 'أيام حضور', 'أيام غياب', 'إجازة/عيد', 'بدون أجر', 'ساعات', 'تأخير (د)', 'إضافي (د)', 'الأساسي', 'خصم غياب', 'إضافي', 'خصم تأخير', 'مكافأة', 'خصومات', 'سلفة', 'الصافي']];
+    lines.forEach(l => rows.push([l.name, l.job, deptName(l.deptId), wageLabel(l.wageType), l.wage, l.present, l.absent, l.leave + l.holiday, l.unpaid, l.hours.toFixed(2), l.lateMin, l.otMin,
+      l.base.toFixed(2), l.absenceDed.toFixed(2), l.otPay.toFixed(2), l.lateDed.toFixed(2), l.bonus.toFixed(2), l.otherDed.toFixed(2), l.adv.toFixed(2), l.net.toFixed(2)]));
+    const t = payrollTotals(lines);
+    rows.push(['الإجمالي', '', '', '', '', '', '', '', '', '', '', '', t.base.toFixed(2), t.absenceDed.toFixed(2), t.otPay.toFixed(2), t.lateDed.toFixed(2), t.bonus.toFixed(2), t.otherDed.toFixed(2), t.adv.toFixed(2), t.net.toFixed(2)]);
+    download('payroll-' + payMonth + '.csv', toCSV(rows));
+    toast('تم تنزيل مسير المرتبات');
+  },
+  repMonth(d) { repMonth = shiftMonth(repMonth, Number(d)); route(); },
+  repExport() {
+    const mk = repMonth;
+    const rows = [['الموظف', 'القسم', 'حضور', 'غياب', 'إجازة/عيد', 'ساعات', 'تأخير (د)', 'إضافي (س)', 'المرتب']];
+    db.employees.filter(e => e.active).forEach(e => { const l = payLine(e, mk); rows.push([e.name, deptName(e.deptId), l.present, l.absent, l.leave + l.holiday, l.hours.toFixed(2), l.lateMin, (l.otMin / 60).toFixed(2), l.net.toFixed(2)]); });
+    download('report-' + mk + '.csv', toCSV(rows));
+    toast('تم تنزيل التقرير');
+  },
+  setSave() { setSave(); },
+  backupSave() {
+    db.settings.lastBackup = new Date().toLocaleString('ar-EG');
+    save();
+    download('hr-backup-' + todayISO() + '.json', JSON.stringify(db, null, 1), 'application/json');
+    toast('تم حفظ النسخة');
+  },
+  backupRestore() { $('#filePick').click(); },
+  wipeAll() {
+    confirmBox('مسح كل البيانات', 'هيتشال كل حاجة: الموظفين، الأقسام، البصمات، الإجازات، العقود، السلف، والمرتبات. الخطوة دي مالهاش رجوع.', 'امسح كل حاجة', () => {
+      db = blankDB(); save(); renderShell(); go('home'); toast('تم مسح كل البيانات');
+    });
+  }
+};
+document.addEventListener('click', ev => {
+  const nav = ev.target.closest('[data-nav]');
+  if (nav) { closeModal(); go(nav.dataset.nav); return; }
+  const close = ev.target.closest('[data-close]');
+  if (close) { closeModal(); return; }
+  if (ev.target === $('#overlay')) { closeModal(); return; }
+  const el = ev.target.closest('[data-action]');
+  if (!el) return;
+  const fn = ACTIONS[el.dataset.action];
+  if (!fn) return;
+  ev.preventDefault();
+  fn(el.dataset.id, el);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModal(); });
+let searchTimer = null;
+document.addEventListener('input', ev => {
+  if (ev.target && ev.target.id === 'empSearch') {
+    window.__empFilter = ev.target.value.trim();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const pos = ev.target.selectionStart;
+      route();
+      const inp = $('#empSearch');
+      if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} }
+    }, 300);
+  }
+});
+document.addEventListener('change', ev => {
+  if (ev.target && ev.target.id === 'impFile') {
+    const f = ev.target.files[0];
+    if (f) impAfterFile(f);
+    ev.target.value = '';
+  }
+});
+$('#filePick').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const obj = JSON.parse(rd.result);
+      if (!obj || !Array.isArray(obj.employees)) throw new Error('ملف مش صح');
+      confirmBox('رجوع من نسخة', 'هتتحل بيانات الملف محل البيانات الحالية (' + obj.employees.length + ' موظف).', 'رجّع النسخة', () => {
+        db = Object.assign(blankDB(), obj);
+        db.settings = Object.assign(blankDB().settings, db.settings || {});
+        db.settings.demo = false;
+        save(); renderShell(); go('home'); toast('تم استرجاع النسخة');
+      });
+    } catch (e) { toast('الملف مش نسخة صحيحة', true); }
+    ev.target.value = '';
+  };
+  rd.readAsText(f);
+});
+
+/* ---------- تشغيل ---------- */
+function tickClock() {
+  const el = $('#liveClock'); if (el) el.textContent = hm(nowMin());
+  const tc = $('#topClock');
+  if (tc) { const d = new Date(); tc.textContent = DAYS_AR[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_AR[d.getMonth()] + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+}
+load();
+renderShell();
+if (!location.hash) location.hash = '#/home';
+route();
+tickClock();
+setInterval(tickClock, 20000);
+window.addEventListener('hashchange', route);
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
